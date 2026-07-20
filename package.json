@@ -1,0 +1,17 @@
+{
+  "name": "elfermentodelaimagen",
+  "version": "1.0.0",
+  "description": "Pagina web de trabajo doctoral de Victor Hugo Jimenez Durango",
+  "license": "ISC",
+  "author": "Cristian Esteban Jimenez Durango",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "three": "^0.185.1",
+    "vite": "^8.1.5"
+  }
+}
