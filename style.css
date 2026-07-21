@@ -1,0 +1,165 @@
+/* --- EXISTING CSS --- */
+body {
+    margin: 0;
+    overflow: hidden; 
+    background-color: #1a1a1a; 
+}
+
+canvas {
+    display: block; 
+}
+
+
+
+/* --- NEW UI CSS --- */
+#top-banner {
+    position: absolute;
+    top: 20px; /* Pushes it down slightly so it floats */
+    left: 50%; /* Starts the banner at the exact middle of the screen */
+    transform: translateX(-50%); /* Pulls it back by half its own width to center it perfectly */
+    
+    width: 90%; /* Creates the rectangular figure (not full width) */
+    max-width: 1000px; /* Prevents it from getting too wide on large monitors */
+    height: 80px; 
+    
+    /* --- BACKGROUND IMAGE SETTINGS --- */
+    background-image: url('path/to/your-image.jpg'); /* 🌟 Put your image path here */
+    background-size: cover; /* Ensures the image covers the whole rectangle */
+    background-position: center; /* Centers the image */
+    
+    /* Optional: Darkens the image slightly so the white text is easier to read */
+    background-color: rgba(0, 0, 0, 0.4);
+    background-blend-mode: multiply;
+
+    display: flex;
+    justify-content: flex-end; /* Pushes the hamburger button all the way to the right */
+    align-items: center;
+    padding: 0 30px;
+    box-sizing: border-box;
+    z-index: 10;
+    
+    /* Styling the rectangle */
+    border-radius: 8px; /* Slightly rounds the corners (remove if you want sharp edges) */
+    border: 1px solid rgba(255, 255, 255, 0.2); /* Subtle border */
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5); /* Drop shadow to make it float */
+}
+
+
+
+#burger-btn {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 30px;
+    cursor: pointer;
+    transition: color 0.2s;
+    z-index: 2; /* Keeps the button above the background image */
+}
+
+#burger-btn:hover {
+    color: #330142; /* Matches the pyramid color on hover */
+}
+
+/* Sidebar Menu */
+#side-menu {
+    position: fixed;
+    top: 0;
+    right: -300px; /* Hides the menu off-screen initially */
+    width: 300px;
+    height: 100vh;
+    background: #111;
+    z-index: 20;
+    transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1); /* Smooth sliding animation */
+    padding: 30px;
+    box-sizing: border-box;
+    font-family: sans-serif;
+    border-left: 1px solid #333;
+}
+
+#side-menu.open {
+    right: 0; /* Slides the menu in when the .open class is added */
+}
+
+#close-btn {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 40px;
+    cursor: pointer;
+    position: absolute;
+    top: 15px;
+    right: 25px;
+}
+
+#close-btn:hover {
+    color: #ff4444;
+}
+
+#side-menu ul {
+    list-style: none;
+    padding: 0;
+    margin-top: 50px;
+}
+
+#side-menu li {
+    margin-bottom: 15px;
+}
+
+.menu-section {
+    color: #888;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-top: 30px;
+    margin-bottom: 10px !important;
+}
+
+/* Update the site title */
+#site-title {
+    margin: 0;
+    font-size: 36px;
+    font-weight: normal;
+    letter-spacing: 2px;
+    font-family: 'BlockyRiot', sans-serif; /* Applied here */
+    color: rgb(54, 0, 61);
+
+    /* Perfect centering inside the banner */
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    
+    /* Adds a shadow to the text so it is readable over any image */
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+/* Update the links inside the menu */
+#side-menu a {
+    color: white;
+    text-decoration: none;
+    font-size: 18px;
+    transition: color 0.2s;
+    font-family: 'BlockyRiot', sans-serif; /* Applied here */
+}
+
+#side-menu a:hover {
+    color: #00ff88;
+}
+
+/* Optional: Update the floating instructions */
+#instructions {
+    position: absolute;
+    bottom: 40px; 
+    width: 100%;
+    text-align: center;
+    color: white;
+    pointer-events: none; 
+    font-family: 'BlockyRiot', sans-serif; /* Applied here */
+}
+
+@font-face {
+    font-family: 'BlockyRiot';
+    /* 🌟 Ruta absoluta al repositorio */
+    src: url('/Public/fonts/blockyriot.otf') format('opentype'); 
+    font-weight: normal;
+    font-style: normal;
+}
