@@ -13,7 +13,7 @@ canvas {
 
 /* --- NEW UI CSS --- */
 #top-banner {
-    position: absolute;
+    position: absolute; /* Keeps it floating above the 3D canvas */
     top: 20px; /* Pushes it down slightly so it floats */
     left: 50%; /* Starts the banner at the exact middle of the screen */
     transform: translateX(-50%); /* Pulls it back by half its own width to center it perfectly */
@@ -36,7 +36,7 @@ canvas {
     align-items: center;
     padding: 0 30px;
     box-sizing: border-box;
-    z-index: 10;
+    z-index: 999;
     
     /* Styling the rectangle */
     border-radius: 8px; /* Slightly rounds the corners (remove if you want sharp edges) */
@@ -68,7 +68,7 @@ canvas {
     width: 300px;
     height: 100vh;
     background: #111;
-    z-index: 20;
+    z-index: 1000;
     transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1); /* Smooth sliding animation */
     padding: 30px;
     box-sizing: border-box;
@@ -187,21 +187,24 @@ canvas {
 
 
 /* --- NEXT PAGE ARROW --- */
+
 #next-page-arrow {
-    position: absolute;
+    position: fixed; /* 🌟 CHANGED FROM ABSOLUTE TO FIXED */
     bottom: 40px;
-    right: 40px; /* Pins it to the bottom right */
+    right: 40px; 
     color: white;
     text-decoration: none;
     font-family: 'BlockyRiot', sans-serif;
     font-size: 24px;
-    z-index: 10; /* Keeps it above the 3D canvas */
+    z-index: 999; /* 🌟 Increased z-index to ensure nothing scrolls over it */
     display: flex;
     align-items: center;
     gap: 12px;
     text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
     transition: color 0.3s, transform 0.3s;
 }
+
+
 
 /* Forces the arrow character to use a standard font in case BlockyRiot doesn't support the symbol */
 .arrow-icon {
@@ -218,4 +221,192 @@ canvas {
 /* Makes the arrow literally slide to the right when hovered */
 #next-page-arrow:hover .arrow-icon {
     transform: translateX(10px); 
+}
+
+/* --- PREVIOUS PAGE ARROW --- */
+#prev-page-arrow {
+    position: fixed;
+    bottom: 40px;
+    left: 40px; /* Pins it to the bottom left */
+    color: white;
+    text-decoration: none;
+    font-family: 'BlockyRiot', sans-serif;
+    font-size: 24px;
+    z-index: 999; 
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+    transition: color 0.3s, transform 0.3s;
+}
+
+/* Flips the right-facing arrow to point left */
+#prev-page-arrow .arrow-icon {
+    display: inline-block; /* Required for transforms to work on spans */
+    transform: scaleX(-1);
+    transition: transform 0.3s;
+}
+
+/* Hover effects */
+#prev-page-arrow:hover {
+    color: #00ff88; 
+}
+
+/* Keeps the arrow flipped, but moves it to the left when hovered */
+#prev-page-arrow:hover .arrow-icon {
+    transform: scaleX(-1) translateX(10px); 
+}
+
+/* --- CONTENT PAGE OVERRIDES --- */
+/* Allows the variation pages to scroll while keeping the index locked */
+body.content-page {
+    overflow-y: auto; 
+    overflow-x: hidden;
+    padding-top: 240px; /* Creates space so the fixed banner doesn't cover content */
+    padding-bottom: 100px;
+}
+
+.page-content {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 30px;
+    color: white;
+    font-family: sans-serif;
+}
+
+.section-heading {
+    font-family: 'BlockyRiot', sans-serif;
+    font-size: 28px;
+    color: #00ff88;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+}
+
+.media-section {
+    margin-bottom: 60px;
+}
+
+/* --- GRID SYSTEM --- */
+.grid-container {
+    display: grid;
+    gap: 20px;
+    margin-bottom: 20px;
+    transition: all 0.3s ease;
+}
+
+/* 3 Columns for Photos */
+.photo-grid {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.photo-grid img {
+    width: 100%;
+    aspect-ratio: 1; /* Forces images into perfect squares */
+    object-fit: cover;
+    border-radius: 4px;
+    border: 1px solid #333;
+}
+
+/* Hide images from the 7th onward by default (Shows 2 rows of 3) */
+.photo-grid img:nth-child(n+7) {
+    display: none;
+}
+.photo-grid.expanded img:nth-child(n+7) {
+    display: block;
+}
+
+/* 3 Columns for Videos */
+.video-grid {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.video-placeholder {
+    width: 100%;
+    aspect-ratio: 16/9; /* Standard video format */
+    background: #111;
+    border: 1px solid #444;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    color: #666;
+}
+
+/* Hide videos from the 4th onward by default (Shows 1 row of 3) */
+.video-grid > div:nth-child(n+4) {
+    display: none;
+}
+.video-grid.expanded > div:nth-child(n+4) {
+    display: flex;
+}
+
+/* Expand Button */
+.expand-btn {
+    background: transparent;
+    border: 1px solid #00ff88;
+    color: #00ff88;
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all 0.2s;
+    font-family: 'BlockyRiot', sans-serif;
+    letter-spacing: 1px;
+}
+
+.expand-btn:hover {
+    background: #00ff88;
+    color: black;
+}
+
+/* --- MEMORIAL BOOK --- */
+.memorial-section {
+    margin-bottom: 60px;
+}
+
+.memorial-box {
+    display: flex;
+    background: rgba(30, 30, 30, 0.8);
+    border: 1px solid #444;
+    border-radius: 8px;
+    padding: 30px;
+    gap: 40px;
+    align-items: center;
+}
+
+.memorial-cover img {
+    width: 200px;
+    height: auto;
+    border-radius: 4px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+}
+
+.memorial-info p {
+    line-height: 1.6;
+    color: #ccc;
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+
+.download-btn {
+    display: inline-block;
+    background: #4488ff;
+    color: white;
+    text-decoration: none;
+    padding: 12px 25px;
+    font-family: 'BlockyRiot', sans-serif;
+    border-radius: 4px;
+    transition: background 0.2s;
+}
+
+.download-btn:hover {
+    background: #3366cc;
+}
+
+/* --- EXPLANATORY TEXT --- */
+.text-section p {
+    line-height: 1.8;
+    font-size: 18px;
+    color: #ddd;
+    max-width: 800px;
 }
