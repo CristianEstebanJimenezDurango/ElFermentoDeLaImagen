@@ -184,3 +184,38 @@ canvas {
     font-weight: normal;
     font-style: normal;
 }
+
+
+/* --- NEXT PAGE ARROW --- */
+#next-page-arrow {
+    position: absolute;
+    bottom: 40px;
+    right: 40px; /* Pins it to the bottom right */
+    color: white;
+    text-decoration: none;
+    font-family: 'BlockyRiot', sans-serif;
+    font-size: 24px;
+    z-index: 10; /* Keeps it above the 3D canvas */
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+    transition: color 0.3s, transform 0.3s;
+}
+
+/* Forces the arrow character to use a standard font in case BlockyRiot doesn't support the symbol */
+.arrow-icon {
+    font-family: sans-serif;
+    font-size: 108px;
+    transition: transform 0.3s;
+}
+
+/* Hover effects */
+#next-page-arrow:hover {
+    color: #00ff88; /* Turns green on hover */
+}
+
+/* Makes the arrow literally slide to the right when hovered */
+#next-page-arrow:hover .arrow-icon {
+    transform: translateX(10px); 
+}
