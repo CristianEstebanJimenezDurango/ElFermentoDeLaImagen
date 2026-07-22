@@ -19,8 +19,8 @@ canvas {
     transform: translateX(-50%); /* Pulls it back by half its own width to center it perfectly */
     
     width: 90%; /* Creates the rectangular figure (not full width) */
-    max-width: 1000px; /* Prevents it from getting too wide on large monitors */
-    height: 80px; 
+    max-width: 1500px; /* Prevents it from getting too wide on large monitors */
+    height: 230px; 
     
     /* --- BACKGROUND IMAGE SETTINGS --- */
     background-image: url('path/to/your-image.jpg'); /* 🌟 Put your image path here */
@@ -50,7 +50,7 @@ canvas {
     background: none;
     border: none;
     color: white;
-    font-size: 30px;
+    font-size: 50px;
     cursor: pointer;
     transition: color 0.2s;
     z-index: 2; /* Keeps the button above the background image */
@@ -107,26 +107,46 @@ canvas {
 
 .menu-section {
     color: #888;
-    font-size: 12px;
+    font-size: 22px;
     text-transform: uppercase;
     letter-spacing: 2px;
     margin-top: 30px;
     margin-bottom: 10px !important;
 }
 
+#title-wrapper {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%); 
+    text-align: center; /* Ensures the text itself is centered */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 1.1; /* Keeps the title and subtitle close together */
+}
+
 /* Update the site title */
 #site-title {
     margin: 0;
-    font-size: 36px;
+    font-size: 150px;
     font-weight: normal;
     letter-spacing: 2px;
     font-family: 'BlockyRiot', sans-serif; /* Applied here */
     color: rgb(54, 0, 61);
+    
+    /* Adds a shadow to the text so it is readable over any image */
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+}
 
-    /* Perfect centering inside the banner */
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
+
+#site-subtitle{
+    margin: 0;
+    font-size: 50px ;
+    font-weight: normal;
+    letter-spacing: 2px;
+    font-family: 'BlockyRiot', sans-serif; /* Applied here */
+    color: rgb(255, 255, 255);
     
     /* Adds a shadow to the text so it is readable over any image */
     text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
@@ -136,8 +156,9 @@ canvas {
 #side-menu a {
     color: white;
     text-decoration: none;
-    font-size: 18px;
+    font-size: 22px;
     transition: color 0.2s;
+    letter-spacing: 2px;
     font-family: 'BlockyRiot', sans-serif; /* Applied here */
 }
 
