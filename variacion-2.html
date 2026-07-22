@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Variación II - El Fermento de la Imagen</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<!-- The 'content-page' class allows scrolling -->
+<body class="content-page"> 
+
+    <!-- Top Banner (Reused from Index) -->
+    <header id="top-banner">
+        <div id="title-wrapper">
+            <h1 id="site-title">EFDLI</h1>
+            <h2 id="site-subtitle">Variación II</h2>
+        </div>
+        <button id="burger-btn">☰</button>
+    </header>
+
+    <!-- Slide-out Menu (Reused from Index) -->
+    <nav id="side-menu">
+        <button id="close-btn">×</button>
+        <ul>
+            <li><a href="index.html">EFDLI</a></li>
+            <li class="menu-section">Variaciones</li>
+            <li><a href="variacion-1.html">Variación I</a></li>
+            <li><a href="variacion-2.html">Variación II</a></li>
+            <li><a href="variacion-3.html">Variación III</a></li>
+
+            <li class="menu-section">Itinerancias</li>
+            <li><a href="itinerancia-1.html">Itinerancia I</a></li>
+            <li><a href="itinerancia-2.html">Itinerancia II</a></li>
+            <li><a href="itinerancia-3.html">Itinerancia III</a></li>
+            <li><a href="itinerancia-4.html">Itinerancia IV</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content Container -->
+    <main class="page-content">
+        
+        <!-- SECTION 1: Picture Box -->
+        <section class="media-section">
+            <h3 class="section-heading">Archivo Visual</h3>
+            <!-- The 'photo-grid' class limits it to 6 items initially -->
+            <div class="grid-container photo-grid" id="photos">
+                <!-- Add as many images as you want here -->
+                <img src="Public/images/photo1.jpg" alt="Registro fotográfico 1">
+                <img src="Public/images/photo2.jpg" alt="Registro fotográfico 2">
+                <img src="Public/images/photo3.jpg" alt="Registro fotográfico 3">
+                <img src="Public/images/photo4.jpg" alt="Registro fotográfico 4">
+                <img src="Public/images/photo5.jpg" alt="Registro fotográfico 5">
+                <img src="Public/images/photo6.jpg" alt="Registro fotográfico 6">
+                <!-- These will be hidden until expanded -->
+                <img src="Public/images/photo7.jpg" alt="Registro fotográfico 7">
+                <img src="Public/images/photo8.jpg" alt="Registro fotográfico 8">
+            </div>
+            <button class="expand-btn" onclick="toggleExpand('photos', this)">Desplegar galería <span>&#10095;</span></button>
+        </section>
+
+        <!-- SECTION 2: Video Box -->
+        <section class="media-section">
+            <h3 class="section-heading">Registros Audiovisuales</h3>
+            <!-- The 'video-grid' class limits it to 3 items initially -->
+            <div class="grid-container video-grid" id="videos">
+                <!-- Replace with your actual video embeds or local files -->
+                <div class="video-placeholder">Video 1</div>
+                <div class="video-placeholder">Video 2</div>
+                <div class="video-placeholder">Video 3</div>
+                <!-- Hidden until expanded -->
+                <div class="video-placeholder">Video 4</div>
+            </div>
+            <button class="expand-btn" onclick="toggleExpand('videos', this)">Ver más videos <span>&#10095;</span></button>
+        </section>
+
+        <!-- SECTION 3: Memorial Book Box -->
+        <section class="memorial-section">
+            <div class="memorial-box">
+                <div class="memorial-cover">
+                    <!-- Placeholder for the book cover image -->
+                    <img src="Public/images/book-cover.jpg" alt="Portada del libro de memorias">
+                </div>
+                <div class="memorial-info">
+                    <h3 class="section-heading">Libro de Memorias</h3>
+                    <p>Documento recopilatorio del archivo histórico y etnográfico de la intervención. Incluye transcripciones, mapeo geográfico y notas de campo.</p>
+                    <!-- Make sure the href points to your actual PDF file -->
+                    <a href="Public/docs/memorias.pdf" download class="download-btn">Descargar PDF <span>&#8681;</span></a>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: Explanatory Text -->
+        <section class="text-section">
+            <h3 class="section-heading">Sobre esta Variación</h3>
+            <p>Aquí puedes incluir el marco conceptual, histórico o semiótico de esta variación. Este espacio está diseñado para detallar el análisis de las grafías urbanas, las técnicas de composición y el contexto territorial que informan las imágenes y videos expuestos arriba.</p>
+        </section>
+
+        <!-- Next Page Arrow -->
+        <a href="variacion-3.html" id="next-page-arrow">
+             <span class="arrow-icon">&#10140;</span>
+        </a>
+
+        <!-- Previous Page Arrow -->
+    <a href="variacion-1.html" id="prev-page-arrow">
+        <span class="arrow-icon">&#10140;</span> 
+    </a>
+
+    </main>
+
+    <!-- JavaScript for Menu and Grids -->
+    <script>
+        // Menu functionality
+        const burgerBtn = document.getElementById('burger-btn');
+        const closeBtn = document.getElementById('close-btn');
+        const sideMenu = document.getElementById('side-menu');
+
+        burgerBtn.addEventListener('click', () => sideMenu.classList.add('open'));
+        closeBtn.addEventListener('click', () => sideMenu.classList.remove('open'));
+
+        // Expand/Collapse Gallery functionality
+        function toggleExpand(gridId, button) {
+            const grid = document.getElementById(gridId);
+            grid.classList.toggle('expanded');
+            
+            if (grid.classList.contains('expanded')) {
+                button.innerHTML = 'Mostrar menos <span style="transform: rotate(-90deg); display: inline-block;">&#10095;</span>';
+            } else {
+                button.innerHTML = (gridId === 'photos' ? 'Desplegar galería' : 'Ver más videos') + ' <span>&#10095;</span>';
+            }
+        }
+    </script>
+</body>
+</html>
