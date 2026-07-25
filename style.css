@@ -9,42 +9,36 @@ canvas {
     display: block; 
 }
 
-
-
 /* --- NEW UI CSS --- */
 #top-banner {
-    position: absolute; /* Keeps it floating above the 3D canvas */
-    top: 20px; /* Pushes it down slightly so it floats */
-    left: 50%; /* Starts the banner at the exact middle of the screen */
-    transform: translateX(-50%); /* Pulls it back by half its own width to center it perfectly */
+    position: absolute; /* Keeps it floating above the 3D canvas and scrolling pages */
+    top: 20px; 
+    left: 50%; 
+    transform: translateX(-50%); 
     
-    width: 90%; /* Creates the rectangular figure (not full width) */
-    max-width: 1500px; /* Prevents it from getting too wide on large monitors */
-    height: 230px; 
+    width: 90%; 
+    max-width: 1500px; 
+    height: 350px; 
     
     /* --- BACKGROUND IMAGE SETTINGS --- */
     background-image: url('path/to/your-image.jpg'); /* 🌟 Put your image path here */
-    background-size: cover; /* Ensures the image covers the whole rectangle */
-    background-position: center; /* Centers the image */
+    background-size: cover; 
+    background-position: center; 
     
-    /* Optional: Darkens the image slightly so the white text is easier to read */
     background-color: rgba(0, 0, 0, 0.4);
     background-blend-mode: multiply;
 
     display: flex;
-    justify-content: flex-end; /* Pushes the hamburger button all the way to the right */
+    justify-content: flex-end; 
     align-items: center;
     padding: 0 30px;
     box-sizing: border-box;
     z-index: 999;
     
-    /* Styling the rectangle */
-    border-radius: 8px; /* Slightly rounds the corners (remove if you want sharp edges) */
-    border: 1px solid rgba(255, 255, 255, 0.2); /* Subtle border */
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5); /* Drop shadow to make it float */
+    border-radius: 8px; 
+    border: 1px solid rgba(255, 255, 255, 0.2); 
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5); 
 }
-
-
 
 #burger-btn {
     background: none;
@@ -53,23 +47,23 @@ canvas {
     font-size: 50px;
     cursor: pointer;
     transition: color 0.2s;
-    z-index: 2; /* Keeps the button above the background image */
+    z-index: 2; 
 }
 
 #burger-btn:hover {
-    color: #330142; /* Matches the pyramid color on hover */
+    color: #330142; 
 }
 
 /* Sidebar Menu */
 #side-menu {
     position: fixed;
     top: 0;
-    right: -300px; /* Hides the menu off-screen initially */
+    right: -300px; 
     width: 300px;
     height: 100vh;
     background: #111;
-    z-index: 1000;
-    transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1); /* Smooth sliding animation */
+    z-index: 1000; /* Ensures it appears above everything else */
+    transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1); 
     padding: 30px;
     box-sizing: border-box;
     font-family: sans-serif;
@@ -77,7 +71,7 @@ canvas {
 }
 
 #side-menu.open {
-    right: 0; /* Slides the menu in when the .open class is added */
+    right: 0; 
 }
 
 #close-btn {
@@ -119,11 +113,11 @@ canvas {
     left: 50%;
     top: 50%;
     transform: translate(-50%, -50%); 
-    text-align: center; /* Ensures the text itself is centered */
+    text-align: center; 
     display: flex;
     flex-direction: column;
     align-items: center;
-    line-height: 1.1; /* Keeps the title and subtitle close together */
+    line-height: 1.1; 
 }
 
 /* Update the site title */
@@ -132,23 +126,18 @@ canvas {
     font-size: 150px;
     font-weight: normal;
     letter-spacing: 2px;
-    font-family: 'BlockyRiot', sans-serif; /* Applied here */
+    font-family: 'BlockyRiot', sans-serif; 
     color: rgb(54, 0, 61);
-    
-    /* Adds a shadow to the text so it is readable over any image */
     text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
 }
-
 
 #site-subtitle{
     margin: 0;
     font-size: 50px ;
     font-weight: normal;
     letter-spacing: 2px;
-    font-family: 'BlockyRiot', sans-serif; /* Applied here */
+    font-family: 'BlockyRiot', sans-serif; 
     color: rgb(255, 255, 255);
-    
-    /* Adds a shadow to the text so it is readable over any image */
     text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
 }
 
@@ -159,7 +148,7 @@ canvas {
     font-size: 22px;
     transition: color 0.2s;
     letter-spacing: 2px;
-    font-family: 'BlockyRiot', sans-serif; /* Applied here */
+    font-family: 'BlockyRiot', sans-serif; 
 }
 
 #side-menu a:hover {
@@ -174,60 +163,21 @@ canvas {
     text-align: center;
     color: white;
     pointer-events: none; 
-    font-family: 'BlockyRiot', sans-serif; /* Applied here */
+    font-family: 'BlockyRiot', sans-serif; 
 }
 
 @font-face {
     font-family: 'BlockyRiot';
-    /* 🌟 Ruta absoluta al repositorio */
     src: url('/Public/fonts/blockyriot.otf') format('opentype'); 
     font-weight: normal;
     font-style: normal;
 }
 
-
 /* --- NEXT PAGE ARROW --- */
-
 #next-page-arrow {
-    position: fixed; /* 🌟 CHANGED FROM ABSOLUTE TO FIXED */
+    position: fixed; 
     bottom: 40px;
     right: 40px; 
-    color: white;
-    text-decoration: none;
-    font-family: 'BlockyRiot', sans-serif;
-    font-size: 24px;
-    z-index: 999; /* 🌟 Increased z-index to ensure nothing scrolls over it */
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
-    transition: color 0.3s, transform 0.3s;
-}
-
-
-
-/* Forces the arrow character to use a standard font in case BlockyRiot doesn't support the symbol */
-.arrow-icon {
-    font-family: sans-serif;
-    font-size: 108px;
-    transition: transform 0.3s;
-}
-
-/* Hover effects */
-#next-page-arrow:hover {
-    color: #00ff88; /* Turns green on hover */
-}
-
-/* Makes the arrow literally slide to the right when hovered */
-#next-page-arrow:hover .arrow-icon {
-    transform: translateX(10px); 
-}
-
-/* --- PREVIOUS PAGE ARROW --- */
-#prev-page-arrow {
-    position: fixed;
-    bottom: 40px;
-    left: 40px; /* Pins it to the bottom left */
     color: white;
     text-decoration: none;
     font-family: 'BlockyRiot', sans-serif;
@@ -240,36 +190,63 @@ canvas {
     transition: color 0.3s, transform 0.3s;
 }
 
-/* Flips the right-facing arrow to point left */
+.arrow-icon {
+    font-family: sans-serif;
+    font-size: 108px;
+    transition: transform 0.3s;
+}
+
+#next-page-arrow:hover {
+    color: #00ff88; 
+}
+
+#next-page-arrow:hover .arrow-icon {
+    transform: translateX(10px); 
+}
+
+/* --- PREVIOUS PAGE ARROW --- */
+#prev-page-arrow {
+    position: fixed;
+    bottom: 40px;
+    left: 40px; 
+    color: white;
+    text-decoration: none;
+    font-family: 'BlockyRiot', sans-serif;
+    font-size: 24px;
+    z-index: 999; 
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+    transition: color 0.3s, transform 0.3s;
+}
+
 #prev-page-arrow .arrow-icon {
-    display: inline-block; /* Required for transforms to work on spans */
+    display: inline-block; 
     transform: scaleX(-1);
     transition: transform 0.3s;
 }
 
-/* Hover effects */
 #prev-page-arrow:hover {
     color: #00ff88; 
 }
 
-/* Keeps the arrow flipped, but moves it to the left when hovered */
 #prev-page-arrow:hover .arrow-icon {
     transform: scaleX(-1) translateX(10px); 
 }
 
 /* --- CONTENT PAGE OVERRIDES --- */
-/* Allows the variation pages to scroll while keeping the index locked */
 body.content-page {
     overflow-y: auto; 
     overflow-x: hidden;
-    padding-top: 240px; /* Creates space so the fixed banner doesn't cover content */
+    padding-top: 240px; /* Pushes content down so the fixed banner doesn't cover it */
     padding-bottom: 100px;
 }
 
 .page-content {
     max-width: 1100px;
     margin: 0 auto;
-    padding: 0 30px;
+    padding: 150px 30px;
     color: white;
     font-family: sans-serif;
 }
@@ -284,6 +261,7 @@ body.content-page {
 
 .media-section {
     margin-bottom: 60px;
+    width: 100%;
 }
 
 /* --- GRID SYSTEM --- */
@@ -301,13 +279,12 @@ body.content-page {
 
 .photo-grid img {
     width: 100%;
-    aspect-ratio: 1; /* Forces images into perfect squares */
+    aspect-ratio: 1; 
     object-fit: cover;
     border-radius: 4px;
     border: 1px solid #333;
 }
 
-/* Hide images from the 7th onward by default (Shows 2 rows of 3) */
 .photo-grid img:nth-child(n+7) {
     display: none;
 }
@@ -315,24 +292,28 @@ body.content-page {
     display: block;
 }
 
-/* 3 Columns for Videos */
+/* --- REFINED VIDEO GRID (Centered & Styled) --- */
 .video-grid {
     grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    width: 90%; 
+    max-width: 1200px;
+    margin: 0 auto; /* Centers the video grid horizontally */
 }
 
 .video-placeholder {
+    background-color: #2a2a2a; /* Dark gray background */
+    color: white;
+    font-family: sans-serif;
     width: 100%;
-    aspect-ratio: 16/9; /* Standard video format */
-    background: #111;
-    border: 1px solid #444;
+    aspect-ratio: 16 / 9; /* Perfect video rectangle */
     display: flex;
-    align-items: center;
     justify-content: center;
-    border-radius: 4px;
-    color: #666;
+    align-items: center;
+    border-radius: 16px; /* Smooth, padded corners */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5); /* Subtle depth shadow */
 }
 
-/* Hide videos from the 4th onward by default (Shows 1 row of 3) */
 .video-grid > div:nth-child(n+4) {
     display: none;
 }
@@ -409,4 +390,23 @@ body.content-page {
     font-size: 18px;
     color: #ddd;
     max-width: 800px;
+}
+
+/* --- MOBILE RESPONSIVENESS --- */
+@media (max-width: 768px) {
+    /* Stacks the videos vertically on small screens */
+    .video-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    /* Stacks the photos 2-by-2 instead of 3-by-3 on phones */
+    .photo-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    /* Stacks the memorial book vertically */
+    .memorial-box {
+        flex-direction: column;
+        text-align: center;
+    }
 }

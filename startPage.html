@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EFDLI - Videos</title>
+    
+    <!-- 1. This loads your global styles (Banner, Menu, Fonts) -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- 2. This loads the styles ONLY for the videos on this page -->
+    <style>
+        /* --- PAGE-SPECIFIC VIDEO STYLES --- */
+        
+        .media-section {
+            display: flex;
+            justify-content: center; /* Centers the grid horizontally */
+            align-items: flex-start; /* Centers the grid vertically */
+            min-height: 100vh; /* Takes up full screen height */
+            padding-top: 160px; /* Clears the banner */
+            padding-bottom: 80px; /* Clears the bottom arrows */
+            box-sizing: border-box;
+        }
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr); /* 3 side-by-side */
+            gap: 30px;
+            width: 90%;
+            max-width: 1500px;
+        }
+
+        .video-placeholder {
+            background-color: #2a2a2a;
+            color: white;
+            font-family: sans-serif;
+            border-radius: 16px; /* Rounded corners */
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Mobile Version (Stacks vertically) */
+        @media (max-width: 768px) {
+            .video-grid {
+                grid-template-columns: 1fr;
+            }
+            .media-section {
+                padding-top: 140px; 
+            }
+        }
+    </style>
+</head>
+<body class="content-page">
+    <!-- Top Banner -->
+    <header id="top-banner">
+        <div id="title-wrapper">
+            <h1 id="site-title">EFDLI</h1>
+            <h2 id="site-subtitle">El fermento de la imagen</h2>
+        </div>
+        <button id="burger-btn">☰</button>
+    </header>
+
+    <!-- Slide-out Menu -->
+    <nav id="side-menu">
+        <button id="close-btn">×</button>
+        <ul>
+            <li class="menu-section">Variaciones</li>
+            <li><a href="variacion-1.html">Variación I</a></li>
+            <li><a href="variacion-2.html">Variación II</a></li>
+            <li><a href="variacion-3.html">Variación III</a></li>
+
+            <li class="menu-section">Itinerancias</li>
+            <li><a href="itinerancia-1.html">Itinerancia I</a></li>
+            <li><a href="itinerancia-2.html">Itinerancia II</a></li>
+            <li><a href="itinerancia-3.html">Itinerancia III</a></li>
+            <li><a href="itinerancia-4.html">Itinerancia IV</a></li>
+        </ul>
+    </nav>
+
+    <!-- SECTION: Video Box -->
+    <section class="media-section">
+        <div class="grid-container video-grid" id="videos">
+            <div class="video-placeholder">Video 1</div>
+            <div class="video-placeholder">Video 2</div>
+            <div class="video-placeholder">Video 3</div>
+        </div>
+    </section>
+
+    <!-- Next Page Arrow -->
+    <a href="variacion-1.html" id="next-page-arrow">
+       <span class="arrow-icon">&#10140;</span>
+    </a>
+
+    <!-- Previous Page Arrow -->
+    <a href="index.html" id="prev-page-arrow">
+        <span class="arrow-icon">&#10140;</span> 
+    </a>
+
+    <!-- UI Logic for the Menu -->
+    <script>
+        const burgerBtn = document.getElementById('burger-btn');
+        const closeBtn = document.getElementById('close-btn');
+        const sideMenu = document.getElementById('side-menu');
+
+        burgerBtn.addEventListener('click', () => {
+            sideMenu.classList.add('open');
+        });
+
+        closeBtn.addEventListener('click', () => {
+            sideMenu.classList.remove('open');
+        });
+    </script>
+</body>
+</html>
