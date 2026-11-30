@@ -1,55 +1,653 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EFDLI</title>
+    <meta name="theme-color" content="#edeee1">
+    <title>El Fermento de la Imagen</title>
+    <link rel="stylesheet" href="https://cdn.plyr.io/3.7.8/plyr.css">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <div class="page-bg-layers" aria-hidden="true"></div>
+        <button id="burger-btn" class="menu-pill-btn" type="button" aria-label="Abrir navegación" aria-controls="side-menu" aria-expanded="false">Menú</button>
 
-    <!-- Slide-out Menu -->
-    <nav id="side-menu">
-        <button id="close-btn">×</button>
-        <ul>
+    <nav id="side-menu" aria-label="Navegación principal" inert>
+        <div class="menu-header">
+            <button id="close-btn" class="menu-pill-btn" type="button" aria-label="Cerrar navegación">Cerrar</button>
+        </div>
+
+        <ul class="menu-primary">
+            <li><a href="#inicio">Inicio</a></li>
             <li class="menu-section">Variaciones</li>
-            <li><a href="variacion-1.html">Variación I</a></li>
-            <li><a href="variacion-2.html">Variación II</a></li>
-            <li><a href="variacion-3.html">Variación III</a></li>
-
+            <li><a href="#variacion-1">Variación I</a></li>
+            <li><a href="#variacion-2">Variación II</a></li>
+            <li><a href="#variacion-3">Variación III</a></li>
             <li class="menu-section">Itinerancias</li>
-            <li><a href="itinerancia-1.html">Itinerancia I</a></li>
-            <li><a href="itinerancia-2.html">Itinerancia II</a></li>
-            <li><a href="itinerancia-3.html">Itinerancia III</a></li>
-            <li><a href="itinerancia-4.html">Itinerancia IV</a></li>
+            <li><a href="#itinerancia-1">Itinerancia I</a></li>
+            <li><a href="#itinerancia-2">Itinerancia II</a></li>
+            <li><a href="#itinerancia-3">Itinerancia III</a></li>
+            <li><a href="#itinerancia-4">Itinerancia IV</a></li>
         </ul>
+
+        <div class="menu-footer">
+            <div class="menu-footer-col">
+                <a href="#archivo-audiovisual">Archivo audiovisual</a>
+                <a href="/docs/memorias.pdf" download>Libro de memorias</a>
+            </div>
+            <div class="menu-footer-col">
+                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a>
+                <a href="mailto:contacto@elfermentodelaimagen.com">Contacto</a>
+            </div>
+        </div>
     </nav>
 
-    <div id="instructions">Click derecho para rotar. Click izquierdo para navegar.</div>
+    <main>
+        <section class="intro-section" id="inicio" aria-labelledby="intro-title">
+            <div class="scroll-stage">
+                <div id="pyramid-canvas" role="region" aria-label="Modelo 3D interactivo"></div>
+                <div class="intro-copy">
+                    <p class="eyebrow">Un archivo en movimiento</p>
+                    <h1 id="intro-title">El Fermento<br>de la Imagen</h1>
+                    <p>Recorre las variaciones e itinerancias del proyecto desplazándote por la página.</p>
+                    <a class="scroll-link" href="#archivo-audiovisual">Comenzar recorrido <span aria-hidden="true">↓</span></a>
+                </div>
+                <span class="intro-hint">También puedes girar el modelo 3D</span>
+            </div>
+        </section>
 
-    <!-- Next Page Arrow -->
-    <a href="startPage.html" id="next-page-arrow">
-       <span class="arrow-icon">&#10140;</span>
-    </a>
+        <section class="collection-section" id="archivo-audiovisual" aria-labelledby="archivo-title">
+            <div class="scroll-stage">
+                <div class="section-inner">
+                    <div class="section-intro">
+                        <p class="eyebrow">El proyecto</p>
+                        <h2 class="section-heading" id="archivo-title">Archivo audiovisual</h2>
+                        <p>Una entrada al archivo visual y audiovisual de El Fermento de la Imagen.</p>
+                    </div>
 
-    <!-- UI Logic for the Menu -->
-    <script>
-        const burgerBtn = document.getElementById('burger-btn');
-        const closeBtn = document.getElementById('close-btn');
-        const sideMenu = document.getElementById('side-menu');
+                    <div class="grid-container video-grid">
+                        <figure class="video-item">
+                            <img src="/videos/VideoGif1CortarRebanadas.gif" alt="Cortar rebanadas — registro audiovisual 1">
+                        </figure>
+                        <figure class="video-item">
+                            <img src="/videos/VideoGif2CortarCuadritos.gif" alt="Cortar Cuadritos — registro audiovisual 2">
+                        </figure>
+                        <figure class="video-item">
+                            <img src="/videos/VideoGif3CortarMacerando.gif" alt="Cortar Macerando — registro audiovisual 3">
+                        </figure>
+                    </div>
 
-        // Open menu
-        burgerBtn.addEventListener('click', () => {
-            sideMenu.classList.add('open');
-        });
+                    <a class="section-next" href="#variacion-1">Siguiente: Variación I <span aria-hidden="true">↓</span></a>
+                </div>
+            </div>
+        </section>
 
-        // Close menu
-        closeBtn.addEventListener('click', () => {
-            sideMenu.classList.remove('open');
-        });
-    </script>
+        <section class="collection-section" id="variacion-1" aria-labelledby="variacion-1-title">
+            <div class="scroll-stage">
+                <div class="section-inner">
+                    <div class="section-intro">
+                        <p class="eyebrow">Variaciones · 01</p>
+                        <h2 class="section-heading" id="variacion-1-title">Variación I</h2>
+                    </div>
 
-    <!-- Three.js Imports -->
+                    <figure class="variation-poster">
+                        <img src="/images/Variacion1/Variacion1.jpeg" alt="Póster Variación I" loading="lazy">
+                    </figure>
+
+                    <div class="media-section">
+    <div class="slider-header">
+        <h3 class="section-heading">Archivo visual</h3>
+        <div class="slider-controls" aria-label="Controles de galería">
+            <button class="slider-arrow" type="button" data-dir="-1" aria-label="Desplazar a la izquierda">←</button>
+            <button class="slider-arrow" type="button" data-dir="1" aria-label="Desplazar a la derecha">→</button>
+        </div>
+    </div>
+
+    <div class="full-bleed-slider" data-image-slider>
+        <div class="image-slider-track" tabindex="0" role="region" aria-label="Galería fotográfica deslizable">
+            <figure class="slider-card">
+                <img src="/images/Variacion1/Images/IMG_20251006_231138.jpg" alt="Registro fotográfico 1" draggable="false" loading="lazy">
+            </figure>
+            <figure class="slider-card">
+                <img src="/images/Variacion1/Images/IMG_20251006_231438.jpg" alt="Registro fotográfico 2" draggable="false" loading="lazy">
+            </figure>
+            <figure class="slider-card">
+                <img src="/images/Variacion1/Images/IMG_20251006_231511.jpg" alt="Registro fotográfico 3" draggable="false" loading="lazy">
+            </figure>
+            <figure class="slider-card">
+                <img src="/images/Variacion1/Images/IMG_20251006_231544.jpg" alt="Registro fotográfico 4" draggable="false" loading="lazy">
+            </figure>
+            <figure class="slider-card">
+                <img src="/images/Variacion1/Images/IMG_20251006_231942.jpg" alt="Registro fotográfico 5" draggable="false" loading="lazy">
+            </figure>
+            <figure class="slider-card">
+                <img src="/images/Variacion1/Images/IMG_20251006_232427.jpg" alt="Registro fotográfico 6" draggable="false" loading="lazy">
+            </figure>
+            <figure class="slider-card">
+                <img src="/images/Variacion1/Images/IMG_20251007_181830.jpg" alt="Registro fotográfico 7" draggable="false" loading="lazy">
+            </figure>
+            <figure class="slider-card">
+                <img src="/images/Variacion1/Images/IMG_20251007_185245.jpg" alt="Registro fotográfico 8" draggable="false" loading="lazy">
+            </figure>
+            <figure class="slider-card">
+                <img src="/images/Variacion1/Images/IMG_20251007_185356.jpg" alt="Registro fotográfico 9" draggable="false" loading="lazy">
+            </figure>
+            <figure class="slider-card">
+                <img src="/images/Variacion1/Images/IMG_20251007_185508.jpg" alt="Registro fotográfico 10" draggable="false" loading="lazy">
+            </figure>
+            <figure class="slider-card">
+                <img src="/images/Variacion1/Images/IMG_20251007_190314.jpg" alt="Registro fotográfico 11" draggable="false" loading="lazy">
+            </figure>
+            <figure class="slider-card">
+                <img src="/images/Variacion1/Images/IMG_20251007_191732.jpg" alt="Registro fotográfico 12" draggable="false" loading="lazy">
+            </figure>
+            <figure class="slider-card">
+                <img src="/images/Variacion1/Images/IMG_20251007_193409.jpg" alt="Registro fotográfico 13" draggable="false" loading="lazy">
+            </figure>
+            <figure class="slider-card">
+                <img src="/images/Variacion1/Images/IMG_20251007_193413.jpg" alt="Registro fotográfico 14" draggable="false" loading="lazy">
+            </figure>
+            <figure class="slider-card">
+                <img src="/images/Variacion1/Images/IMG_20251007_193656.jpg" alt="Registro fotográfico 15" draggable="false" loading="lazy">
+            </figure>
+            <figure class="slider-card">
+                <img src="/images/Variacion1/Images/IMG_20251007_194023.jpg" alt="Registro fotográfico 16" draggable="false" loading="lazy">
+            </figure>
+            <figure class="slider-card">
+                <img src="/images/Variacion1/Images/IMG_20251007_194025.jpg" alt="Registro fotográfico 17" draggable="false" loading="lazy">
+            </figure>
+            <figure class="slider-card">
+                <img src="/images/Variacion1/Images/IMG_20251007_194028.jpg" alt="Registro fotográfico 18" draggable="false" loading="lazy">
+            </figure>
+            <figure class="slider-card">
+                <img src="/images/Variacion1/Images/IMG_20251007_201735.jpg" alt="Registro fotográfico 19" draggable="false" loading="lazy">
+            </figure>
+            <figure class="slider-card">
+                <img src="/images/Variacion1/Images/IMG_20251007_201737.jpg" alt="Registro fotográfico 20" draggable="false" loading="lazy">
+            </figure>
+            <figure class="slider-card">
+                <img src="/images/Variacion1/Images/IMG_20251017_012508.jpg" alt="Registro fotográfico 21" draggable="false" loading="lazy">
+            </figure>
+            <figure class="slider-card">
+                <img src="/images/Variacion1/Images/IMG_20251017_012518.jpg" alt="Registro fotográfico 22" draggable="false" loading="lazy">
+            </figure>
+            <figure class="slider-card">
+                <img src="/images/Variacion1/Images/IMG_20251017_012524.jpg" alt="Registro fotográfico 23" draggable="false" loading="lazy">
+            </figure>
+            <figure class="slider-card">
+                <img src="/images/Variacion1/Images/IMG_20251017_012528.jpg" alt="Registro fotográfico 24" draggable="false" loading="lazy">
+            </figure>
+            <figure class="slider-card">
+                <img src="/images/Variacion1/Images/IMG_20251017_012535.jpg" alt="Registro fotográfico 25" draggable="false" loading="lazy">
+            </figure>
+        </div>
+    </div>
+</div>
+
+                    <div class="text-section">
+                        <h3 class="section-heading">Sobre esta variación</h3>
+                        <p>Aquí puedes incluir el marco conceptual, histórico o semiótico de esta variación. Este espacio está diseñado para detallar el análisis de las grafías urbanas, las técnicas de composición y el contexto territorial que informan las imágenes y videos expuestos arriba.</p>
+                    </div>
+
+                    <div class="media-section">
+    <h3 class="section-heading">Registros audiovisuales</h3>
+    <div class="video-showcase" data-video-showcase="variacion-1"></div>
+</div>
+
+                    <div class="memorial-box">
+                        <div class="memorial-cover">
+                            <img src="/images/Variacion1/Portada_doc.png" alt="Portada del libro de memorias" loading="lazy">
+                        </div>
+                        <div class="memorial-info">
+                            <h3 class="section-heading">Libro de memorias</h3>
+                            <p>Documento recopilatorio del archivo histórico y etnográfico de la intervención. Incluye transcripciones, mapeo geográfico y notas de campo.</p>
+                            <a href="/Documents/Variacion1/20251007_MemoriasExperimento.pdf" download class="download-btn">Descargar PDF <span aria-hidden="true">↓</span></a>
+                        </div>
+                    </div>
+
+                    <a class="section-next" href="#variacion-2">Siguiente: Variación II <span aria-hidden="true">↓</span></a>
+                </div>
+            </div>
+        </section>
+
+        <section class="collection-section" id="variacion-2" aria-labelledby="variacion-2-title">
+            <div class="scroll-stage">
+                <div class="section-inner">
+                    <div class="section-intro">
+                        <p class="eyebrow">Variaciones · 02</p>
+                        <h2 class="section-heading" id="variacion-2-title">Variación II</h2>
+                    </div>
+
+                    <figure class="variation-poster">
+                        <img src="/images/Variacion2/Variacion2_portada.jpeg" alt="Póster Variación II" loading="lazy">
+                    </figure>
+
+                    <div class="media-section">
+    <div class="slider-header">
+        <h3 class="section-heading">Archivo visual</h3>
+        <div class="slider-controls" aria-label="Controles de galería">
+            <button class="slider-arrow" type="button" data-dir="-1" aria-label="Desplazar a la izquierda">←</button>
+            <button class="slider-arrow" type="button" data-dir="1" aria-label="Desplazar a la derecha">→</button>
+        </div>
+    </div>
+
+                    <div class="full-bleed-slider" data-image-slider>
+        <div class="image-slider-track" tabindex="0" role="region" aria-label="Galería fotográfica deslizable">
+            <figure class="slider-card">
+                <img src="/images/Variacion2/Images/IMG_20251006_231138.jpg" alt="Registro fotográfico 1" draggable="false" loading="lazy">
+            </figure>
+            <figure class="slider-card">
+                <img src="/images/Variacion2/Images/IMG_20251006_231438.jpg" alt="Registro fotográfico 2" draggable="false" loading="lazy">
+            </figure>
+            <figure class="slider-card">
+                <img src="/images/Variacion2/Images/IMG_20251006_231511.jpg" alt="Registro fotográfico 3" draggable="false" loading="lazy">
+            </figure>
+            <figure class="slider-card">
+                <img src="/images/Variacion2/Images/IMG_20251006_231544.jpg" alt="Registro fotográfico 4" draggable="false" loading="lazy">
+            </figure>
+            <figure class="slider-card">
+                <img src="/images/Variacion2/Images/IMG_20251006_231942.jpg" alt="Registro fotográfico 5" draggable="false" loading="lazy">
+            </figure>
+            <figure class="slider-card">
+                <img src="/images/Variacion2/Images/IMG_20251006_232427.jpg" alt="Registro fotográfico 6" draggable="false" loading="lazy">
+            </figure>
+            <figure class="slider-card">
+                <img src="/images/Variacion2/Images/IMG_20251007_181830.jpg" alt="Registro fotográfico 7" draggable="false" loading="lazy">
+            </figure>
+            <figure class="slider-card">
+                <img src="/images/Variacion2/Images/IMG_20251007_185245.jpg" alt="Registro fotográfico 8" draggable="false" loading="lazy">
+            </figure>
+            <figure class="slider-card">
+                <img src="/images/Variacion2/Images/IMG_20251007_185356.jpg" alt="Registro fotográfico 9" draggable="false" loading="lazy">
+            </figure>
+            <figure class="slider-card">
+                <img src="/images/Variacion2/Images/IMG_20251007_185508.jpg" alt="Registro fotográfico 10" draggable="false" loading="lazy">
+            </figure>
+            <figure class="slider-card">
+                <img src="/images/Variacion2/Images/IMG_20251007_190314.jpg" alt="Registro fotográfico 11" draggable="false" loading="lazy">
+            </figure>
+            <figure class="slider-card">
+                <img src="/images/Variacion2/Images/IMG_20251007_191732.jpg" alt="Registro fotográfico 12" draggable="false" loading="lazy">
+            </figure>
+            <figure class="slider-card">
+                <img src="/images/Variacion2/Images/IMG_20251007_193409.jpg" alt="Registro fotográfico 13" draggable="false" loading="lazy">
+            </figure>
+            <figure class="slider-card">
+                <img src="/images/Variacion2/Images/IMG_20251007_193413.jpg" alt="Registro fotográfico 14" draggable="false" loading="lazy">
+            </figure>
+            <figure class="slider-card">
+                <img src="/images/Variacion2/Images/IMG_20251007_193656.jpg" alt="Registro fotográfico 15" draggable="false" loading="lazy">
+            </figure>
+            <figure class="slider-card">
+                <img src="/images/Variacion2/Images/IMG_20251007_194023.jpg" alt="Registro fotográfico 16" draggable="false" loading="lazy">
+            </figure>
+            <figure class="slider-card">
+                <img src="/images/Variacion2/Images/IMG_20251007_194025.jpg" alt="Registro fotográfico 17" draggable="false" loading="lazy">
+            </figure>
+            <figure class="slider-card">
+                <img src="/images/Variacion2/Images/IMG_20251007_194028.jpg" alt="Registro fotográfico 18" draggable="false" loading="lazy">
+            </figure>
+            <figure class="slider-card">
+                <img src="/images/Variacion2/Images/IMG_20251007_201735.jpg" alt="Registro fotográfico 19" draggable="false" loading="lazy">
+            </figure>
+            <figure class="slider-card">
+                <img src="/images/Variacion2/Images/IMG_20251007_201737.jpg" alt="Registro fotográfico 20" draggable="false" loading="lazy">
+            </figure>
+            <figure class="slider-card">
+                <img src="/images/Variacion2/Images/IMG_20251017_012508.jpg" alt="Registro fotográfico 21" draggable="false" loading="lazy">
+            </figure>
+            <figure class="slider-card">
+                <img src="/images/Variacion2/Images/IMG_20251017_012518.jpg" alt="Registro fotográfico 22" draggable="false" loading="lazy">
+            </figure>
+            <figure class="slider-card">
+                <img src="/images/Variacion2/Images/IMG_20251017_012524.jpg" alt="Registro fotográfico 23" draggable="false" loading="lazy">
+            </figure>
+            <figure class="slider-card">
+                <img src="/images/Variacion2/Images/IMG_20251017_012528.jpg" alt="Registro fotográfico 24" draggable="false" loading="lazy">
+            </figure>
+            <figure class="slider-card">
+                <img src="/images/Variacion2/Images/IMG_20251017_012535.jpg" alt="Registro fotográfico 25" draggable="false" loading="lazy">
+            </figure>
+        </div>
+    </div>
+</div>
+
+                    <div class="text-section">
+                        <h3 class="section-heading">Sobre esta variación</h3>
+                        <p>Aquí puedes incluir el marco conceptual, histórico o semiótico de esta variación. Este espacio está diseñado para detallar el análisis de las grafías urbanas, las técnicas de composición y el contexto territorial que informan las imágenes y videos expuestos arriba.</p>
+                    </div>
+
+                <div class="media-section">
+    <h3 class="section-heading">Registros audiovisuales</h3>
+    <div class="video-showcase" data-video-showcase="variacion-2"></div>
+</div>
+
+                    <div class="memorial-box">
+                        <div class="memorial-cover">
+                            <img src="/images/Variacion2/variacion2.png" alt="Portada del libro de memorias" loading="lazy">
+                        </div>
+                        <div class="memorial-info">
+                            <h3 class="section-heading">Libro de memorias</h3>
+                            <p>Documento recopilatorio del archivo histórico y etnográfico de la intervención. Incluye transcripciones, mapeo geográfico y notas de campo.</p>
+                            <a href="/Documents/Variacion2/20251118_MemoriasExperimento.pdf" download class="download-btn">Descargar PDF <span aria-hidden="true">↓</span></a>
+                        </div>
+                    </div>
+
+                    <a class="section-next" href="#variacion-3">Siguiente: Variación III <span aria-hidden="true">↓</span></a>
+                </div>
+            </div>
+        </section>
+
+        <section class="collection-section" id="variacion-3" aria-labelledby="variacion-3-title">
+            <div class="scroll-stage">
+                <div class="section-inner">
+                    <div class="section-intro">
+                        <p class="eyebrow">Variaciones · 03</p>
+                        <h2 class="section-heading" id="variacion-3-title">Variación III</h2>
+                    </div>
+
+                    <figure class="variation-poster">
+                        <img src="/images/Variacion3/Variacion3_portada.jpeg" alt="Póster Variación III" loading="lazy">
+                    </figure>
+
+                    <div class="media-section">
+                        <h3 class="section-heading">Archivo visual</h3>
+                        <div class="grid-container photo-grid" id="variation-3-photos">
+                            <img src="/images/photo1.jpg" alt="Registro fotográfico 1" loading="lazy">
+                            <img src="/images/photo2.jpg" alt="Registro fotográfico 2" loading="lazy">
+                            <img src="/images/photo3.jpg" alt="Registro fotográfico 3" loading="lazy">
+                            <img src="/images/photo4.jpg" alt="Registro fotográfico 4" loading="lazy">
+                            <img src="/images/photo5.jpg" alt="Registro fotográfico 5" loading="lazy">
+                            <img src="/images/photo6.jpg" alt="Registro fotográfico 6" loading="lazy">
+                            <img src="/images/photo7.jpg" alt="Registro fotográfico 7" loading="lazy">
+                            <img src="/images/photo8.jpg" alt="Registro fotográfico 8" loading="lazy">
+                        </div>
+                        <button class="expand-btn" type="button" data-expand-target="variation-3-photos" aria-controls="variation-3-photos" aria-expanded="false">
+                            Desplegar galería <span aria-hidden="true">›</span>
+                        </button>
+                    </div>
+
+                    <div class="text-section">
+                        <h3 class="section-heading">Sobre esta variación</h3>
+                        <p>Aquí puedes incluir el marco conceptual, histórico o semiótico de esta variación. Este espacio está diseñado para detallar el análisis de las grafías urbanas, las técnicas de composición y el contexto territorial que informan las imágenes y videos expuestos arriba.</p>
+                    </div>
+
+                    
+                <div class="media-section">
+    <h3 class="section-heading">Registros audiovisuales</h3>
+    <div class="video-showcase" data-video-showcase="variacion-3"></div>
+</div>
+
+                    <div class="memorial-box">
+                        <div class="memorial-cover">
+                            <img src="/images/Variacion3/Variacion3.png" alt="Portada del libro de memorias" loading="lazy">
+                        </div>
+                        <div class="memorial-info">
+                            <h3 class="section-heading">Libro de memorias</h3>
+                            <p>Documento recopilatorio del archivo histórico y etnográfico de la intervención. Incluye transcripciones, mapeo geográfico y notas de campo.</p>
+                            <a href="/Documents/Variacion3/20251125_MemoriasExperimento.pdf" download class="download-btn">Descargar PDF <span aria-hidden="true">↓</span></a>
+                        </div>
+                    </div>
+
+                    <a class="section-next" href="#itinerancia-1">Siguiente: Itinerancia I <span aria-hidden="true">↓</span></a>
+                </div>
+            </div>
+        </section>
+
+        <section class="collection-section itinerary-section" id="itinerancia-1" aria-labelledby="itinerancia-1-title">
+            <div class="scroll-stage">
+                <div class="section-inner">
+                    <div class="section-intro">
+                        <p class="eyebrow">Itinerancias · 01</p>
+                        <h2 class="section-heading" id="itinerancia-1-title">Itinerancia I</h2>
+                    </div>
+
+                    <div class="poster-wrap">
+                        <img src="/images/Itinerancia1/Flyer.jpeg" alt="Póster Itinerancia I" loading="lazy">
+                    </div>
+
+                    <div class="text-section">
+                        <h3 class="section-heading">Sobre Itinerancia I</h3>
+                        <p>Aquí puedes documentar los detalles del recorrido, el espacio geográfico o la narrativa urbana explorada en esta itinerancia. El texto utiliza las clases existentes para mantener el mismo tamaño, interlineado y color que las otras páginas.</p>
+                    </div>
+
+                    <div class="media-section">
+                        <h3 class="section-heading">Registro audiovisual</h3>
+                        <div class="grid-container video-grid" id="itinerary-1-videos">
+                            <div class="video-placeholder">Video 1</div>
+                            <div class="video-placeholder">Video 2</div>
+                            <div class="video-placeholder">Video 3</div>
+                            <div class="video-placeholder">Video 4</div>
+                            <div class="video-placeholder">Video 5</div>
+                            <div class="video-placeholder">Video 6</div>
+                        </div>
+                        <button class="expand-btn" type="button" data-expand-target="itinerary-1-videos" aria-controls="itinerary-1-videos" aria-expanded="false">
+                            Ver más videos <span aria-hidden="true">›</span>
+                        </button>
+                    </div>
+
+                    <div class="slider-header">
+        <h3 class="section-heading">Archivo visual</h3>
+        <div class="slider-controls" aria-label="Controles de galería">
+            <button class="slider-arrow" type="button" data-dir="-1" aria-label="Desplazar a la izquierda">←</button>
+            <button class="slider-arrow" type="button" data-dir="1" aria-label="Desplazar a la derecha">→</button>
+        </div>
+    </div>
+
+    <div class="full-bleed-slider" data-image-slider>
+        <div class="image-slider-track" tabindex="0" role="region" aria-label="Galería fotográfica deslizable">
+            <figure class="slider-card">
+                <img src="/images/Variacion1/Images/IMG_7347.jpg" alt="Registro fotográfico 1" draggable="false" loading="lazy">
+            </figure>
+            <figure class="slider-card">
+                <img src="/images/Variacion1/Images/IMG_7367.jpg" alt="Registro fotográfico 2" draggable="false" loading="lazy">
+            </figure>
+            <figure class="slider-card">
+                <img src="/images/Variacion1/Images/IMG_7377.jpg" alt="Registro fotográfico 3" draggable="false" loading="lazy">
+            </figure>
+            <figure class="slider-card">
+                <img src="/images/Variacion1/Images/IMG_7382.jpg" alt="Registro fotográfico 4" draggable="false" loading="lazy">
+            </figure>
+            <figure class="slider-card">
+                <img src="/images/Variacion1/Images/IMG_7384.jpg" alt="Registro fotográfico 5" draggable="false" loading="lazy">
+            </figure>
+            <figure class="slider-card">
+                <img src="/images/Variacion1/Images/IMG_7385.jpg" alt="Registro fotográfico 6" draggable="false" loading="lazy">
+            </figure>
+            <figure class="slider-card">
+                <img src="/images/Variacion1/Images/IMG_7466.jpg" alt="Registro fotográfico 7" draggable="false" loading="lazy">
+            </figure>
+            <figure class="slider-card">
+                <img src="/images/Variacion1/Images/IMG_7475.jpg" alt="Registro fotográfico 8" draggable="false" loading="lazy">
+            </figure>
+        </div>
+    </div>
+</div>
+
+                    <a class="section-next" href="#itinerancia-2">Siguiente: Itinerancia II <span aria-hidden="true">↓</span></a>
+                </div>
+            </div>
+        </section>
+
+        <section class="collection-section itinerary-section" id="itinerancia-2" aria-labelledby="itinerancia-2-title">
+            <div class="scroll-stage">
+                <div class="section-inner">
+                    <div class="section-intro">
+                        <p class="eyebrow">Itinerancias · 02</p>
+                        <h2 class="section-heading" id="itinerancia-2-title">Itinerancia II</h2>
+                    </div>
+
+                    <div class="poster-wrap">
+                        <img src="/images/Itinerancia2/2.VolanteMediacionExpoOtrasGrafiasVicUdeA.jpeg" alt="Póster Itinerancia II" loading="lazy">
+                    </div>
+                    <div class="poster-wrap">
+                        <img src="/images/Itinerancia2/4.VolanteGralExpoElFermentoVicUdeA.jpeg" alt="Póster Itinerancia II" loading="lazy">
+                    </div>
+
+                    <div class="text-section">
+                        <h3 class="section-heading">Sobre Itinerancia II</h3>
+                        <p>Aquí puedes documentar los detalles del recorrido, el espacio geográfico o la narrativa urbana explorada en esta itinerancia. El texto utiliza las clases existentes para mantener el mismo tamaño, interlineado y color que las otras páginas.</p>
+                    </div>
+
+                    <div class="media-section">
+                        <h3 class="section-heading">Registro audiovisual</h3>
+                        <div class="grid-container video-grid" id="itinerary-2-videos">
+                            <div class="video-placeholder">Video 1</div>
+                            <div class="video-placeholder">Video 2</div>
+                            <div class="video-placeholder">Video 3</div>
+                            <div class="video-placeholder">Video 4</div>
+                            <div class="video-placeholder">Video 5</div>
+                            <div class="video-placeholder">Video 6</div>
+                        </div>
+                        <button class="expand-btn" type="button" data-expand-target="itinerary-2-videos" aria-controls="itinerary-2-videos" aria-expanded="false">
+                            Ver más videos <span aria-hidden="true">›</span>
+                        </button>
+                    </div>
+
+                    <div class="media-section">
+                        <h3 class="section-heading">Archivo fotográfico</h3>
+                        <div class="grid-container photo-grid" id="itinerary-2-photos">
+                            <img src="/images/photo1.jpg" alt="Registro fotográfico 1" loading="lazy">
+                            <img src="/images/photo2.jpg" alt="Registro fotográfico 2" loading="lazy">
+                            <img src="/images/photo3.jpg" alt="Registro fotográfico 3" loading="lazy">
+                            <img src="/images/photo4.jpg" alt="Registro fotográfico 4" loading="lazy">
+                            <img src="/images/photo5.jpg" alt="Registro fotográfico 5" loading="lazy">
+                            <img src="/images/photo6.jpg" alt="Registro fotográfico 6" loading="lazy">
+                            <img src="/images/photo7.jpg" alt="Registro fotográfico 7" loading="lazy">
+                            <img src="/images/photo8.jpg" alt="Registro fotográfico 8" loading="lazy">
+                            <img src="/images/photo9.jpg" alt="Registro fotográfico 9" loading="lazy">
+                        </div>
+                        <button class="expand-btn" type="button" data-expand-target="itinerary-2-photos" aria-controls="itinerary-2-photos" aria-expanded="false">
+                            Desplegar galería <span aria-hidden="true">›</span>
+                        </button>
+                    </div>
+
+                    <a class="section-next" href="#itinerancia-3">Siguiente: Itinerancia III <span aria-hidden="true">↓</span></a>
+                </div>
+            </div>
+        </section>
+
+        <section class="collection-section itinerary-section" id="itinerancia-3" aria-labelledby="itinerancia-3-title">
+            <div class="scroll-stage">
+                <div class="section-inner">
+                    <div class="section-intro">
+                        <p class="eyebrow">Itinerancias · 03</p>
+                        <h2 class="section-heading" id="itinerancia-3-title">Itinerancia III</h2>
+                    </div>
+
+                    <div class="poster-wrap">
+                        <img src="/images/Itinerancia3/8.jpg" alt="Póster Itinerancia III" loading="lazy">
+                    </div>
+
+                    <div class="text-section">
+                        <h3 class="section-heading">Sobre Itinerancia III</h3>
+                        <p>Aquí puedes documentar los detalles del recorrido, el espacio geográfico o la narrativa urbana explorada en esta itinerancia. El texto utiliza las clases existentes para mantener el mismo tamaño, interlineado y color que las otras páginas.</p>
+                    </div>
+
+                    <div class="media-section">
+                        <h3 class="section-heading">Registro audiovisual</h3>
+                        <div class="grid-container video-grid" id="itinerary-3-videos">
+                            <div class="video-placeholder">Video 1</div>
+                            <div class="video-placeholder">Video 2</div>
+                            <div class="video-placeholder">Video 3</div>
+                            <div class="video-placeholder">Video 4</div>
+                            <div class="video-placeholder">Video 5</div>
+                            <div class="video-placeholder">Video 6</div>
+                        </div>
+                        <button class="expand-btn" type="button" data-expand-target="itinerary-3-videos" aria-controls="itinerary-3-videos" aria-expanded="false">
+                            Ver más videos <span aria-hidden="true">›</span>
+                        </button>
+                    </div>
+
+                    <div class="media-section">
+                        <h3 class="section-heading">Archivo fotográfico</h3>
+                        <div class="grid-container photo-grid" id="itinerary-3-photos">
+                            <img src="/images/photo1.jpg" alt="Registro fotográfico 1" loading="lazy">
+                            <img src="/images/photo2.jpg" alt="Registro fotográfico 2" loading="lazy">
+                            <img src="/images/photo3.jpg" alt="Registro fotográfico 3" loading="lazy">
+                            <img src="/images/photo4.jpg" alt="Registro fotográfico 4" loading="lazy">
+                            <img src="/images/photo5.jpg" alt="Registro fotográfico 5" loading="lazy">
+                            <img src="/images/photo6.jpg" alt="Registro fotográfico 6" loading="lazy">
+                            <img src="/images/photo7.jpg" alt="Registro fotográfico 7" loading="lazy">
+                            <img src="/images/photo8.jpg" alt="Registro fotográfico 8" loading="lazy">
+                            <img src="/images/photo9.jpg" alt="Registro fotográfico 9" loading="lazy">
+                        </div>
+                        <button class="expand-btn" type="button" data-expand-target="itinerary-3-photos" aria-controls="itinerary-3-photos" aria-expanded="false">
+                            Desplegar galería <span aria-hidden="true">›</span>
+                        </button>
+                    </div>
+
+                    <a class="section-next" href="#itinerancia-4">Siguiente: Itinerancia IV <span aria-hidden="true">↓</span></a>
+                </div>
+            </div>
+        </section>
+
+        <section class="collection-section itinerary-section" id="itinerancia-4" aria-labelledby="itinerancia-4-title">
+            <div class="scroll-stage">
+                <div class="section-inner">
+                    <div class="section-intro">
+                        <p class="eyebrow">Itinerancias · 04</p>
+                        <h2 class="section-heading" id="itinerancia-4-title">Itinerancia IV</h2>
+                    </div>
+
+                    <div class="poster-wrap">
+                        <img src="/images/poster-itinerancia-1.jpg" alt="Póster Itinerancia IV" loading="lazy">
+                    </div>
+
+                    <div class="text-section">
+                        <h3 class="section-heading">Sobre Itinerancia IV</h3>
+                        <p>Aquí puedes documentar los detalles del recorrido, el espacio geográfico o la narrativa urbana explorada en esta itinerancia. El texto utiliza las clases existentes para mantener el mismo tamaño, interlineado y color que las otras páginas.</p>
+                    </div>
+
+                    <div class="media-section">
+                        <h3 class="section-heading">Registro audiovisual</h3>
+                        <div class="grid-container video-grid" id="itinerary-4-videos">
+                            <div class="video-placeholder">Video 1</div>
+                            <div class="video-placeholder">Video 2</div>
+                            <div class="video-placeholder">Video 3</div>
+                            <div class="video-placeholder">Video 4</div>
+                            <div class="video-placeholder">Video 5</div>
+                            <div class="video-placeholder">Video 6</div>
+                        </div>
+                        <button class="expand-btn" type="button" data-expand-target="itinerary-4-videos" aria-controls="itinerary-4-videos" aria-expanded="false">
+                            Ver más videos <span aria-hidden="true">›</span>
+                        </button>
+                    </div>
+
+                    <div class="media-section">
+                        <h3 class="section-heading">Archivo fotográfico</h3>
+                        <div class="grid-container photo-grid" id="itinerary-4-photos">
+                            <img src="/images/photo1.jpg" alt="Registro fotográfico 1" loading="lazy">
+                            <img src="/images/photo2.jpg" alt="Registro fotográfico 2" loading="lazy">
+                            <img src="/images/photo3.jpg" alt="Registro fotográfico 3" loading="lazy">
+                            <img src="/images/photo4.jpg" alt="Registro fotográfico 4" loading="lazy">
+                            <img src="/images/photo5.jpg" alt="Registro fotográfico 5" loading="lazy">
+                            <img src="/images/photo6.jpg" alt="Registro fotográfico 6" loading="lazy">
+                            <img src="/images/photo7.jpg" alt="Registro fotográfico 7" loading="lazy">
+                            <img src="/images/photo8.jpg" alt="Registro fotográfico 8" loading="lazy">
+                            <img src="/images/photo9.jpg" alt="Registro fotográfico 9" loading="lazy">
+                        </div>
+                        <button class="expand-btn" type="button" data-expand-target="itinerary-4-photos" aria-controls="itinerary-4-photos" aria-expanded="false">
+                            Desplegar galería <span aria-hidden="true">›</span>
+                        </button>
+                    </div>
+
+                    <a class="section-next" href="#inicio">Volver al inicio <span aria-hidden="true">↑</span></a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="player-modal" id="playerModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="player-box">
+            <div class="player-bar">
+                <h3 id="modalTitle">Registro audiovisual</h3>
+                <button type="button" class="close-player" id="closePlayer" aria-label="Cerrar reproductor">&times;</button>
+            </div>
+            <video id="plyrVideo" playsinline controls></video>
+        </div>
+    </div>
+
     <script type="importmap">
         {
             "imports": {
@@ -58,6 +656,70 @@
             }
         }
     </script>
-    <script type="module" src="src/pyramid.js"></script>
+    <script type="module">
+        import './src/pyramid.js';
+        import { initScrollAnimations, refreshScrollTrigger } from './src/scrollAnimations.js';
+        import { initImageSliders } from './src/imageSlider.js';
+        import { initVideoCards } from './src/videoCards.js';
+
+        
+
+        const burgerBtn = document.getElementById('burger-btn');
+        const closeBtn = document.getElementById('close-btn');
+        const sideMenu = document.getElementById('side-menu');
+
+        function setMenuOpen(isOpen) {
+            sideMenu.classList.toggle('open', isOpen);
+            sideMenu.inert = !isOpen;
+            burgerBtn.setAttribute('aria-expanded', String(isOpen));
+            if (isOpen) {
+                closeBtn.focus();
+            } else {
+                burgerBtn.focus();
+            }
+        }
+
+        burgerBtn.addEventListener('click', () => setMenuOpen(true));
+        closeBtn.addEventListener('click', () => setMenuOpen(false));
+        sideMenu.querySelectorAll('a').forEach((link) => {
+            link.addEventListener('click', () => setMenuOpen(false));
+        });
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && sideMenu.classList.contains('open')) {
+                setMenuOpen(false);
+            }
+        });
+
+        document.addEventListener('click', (event) => {
+            const button = event.target.closest('.expand-btn');
+            if (!button) return;
+
+            const grid = document.getElementById(button.dataset.expandTarget);
+            if (!grid) return;
+
+            const expanded = grid.classList.toggle('expanded');
+            const isPhotoGrid = grid.classList.contains('photo-grid');
+            button.innerHTML = expanded
+                ? 'Mostrar menos <span aria-hidden="true">↑</span>'
+                : `${isPhotoGrid ? 'Desplegar galería' : 'Ver más videos'} <span aria-hidden="true">›</span>`;
+            button.setAttribute('aria-expanded', String(expanded));
+            requestAnimationFrame(() => refreshScrollTrigger());
+        });
+
+        document.addEventListener('click', (event) => {
+        if (
+            sideMenu.classList.contains('open') &&
+            !sideMenu.contains(event.target) &&
+            !burgerBtn.contains(event.target)
+        ) {
+            setMenuOpen(false);
+        }
+    });
+
+        initImageSliders();
+        initVideoCards();
+        initScrollAnimations();
+    </script>
 </body>
 </html>
