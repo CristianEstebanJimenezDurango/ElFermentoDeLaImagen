@@ -7,7 +7,14 @@ const ICONS = {
     wave: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 12h3l2.5-6 4 12 3-8 2 2H21"/></svg>'
 };
 
-// Replace video/poster paths with your local files inside public/videos/ and public/images/
+function extractYouTubeId(input) {
+    if (!input) return '';
+    const match = input.match(
+        /(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:embed\/|v\/|watch\?v=|shorts\/))([a-zA-Z0-9_-]{11})/
+    );
+    return match ? match[1] : input.trim();
+}
+
 const VIDEO_COLLECTIONS = {
     'variacion-1': [
         {
@@ -15,26 +22,29 @@ const VIDEO_COLLECTIONS = {
             title: 'Cortar rebanadas',
             meta: '00:46 · Registro 01',
             color: '#6b2441',
-            video: '/videos/Variacion1/VID_20251007_182928.mp4',
-            poster: '/images/Variacion1/Images/IMG_7347.jpg',
-            icon: ICONS.film
+            youtubeId: 'KsYj6p4l_xw',
+            previewVideo: '',
+            poster: '',
+            icon: ICONS.spark
         },
         {
             id: 'v1-02',
             title: 'Cortar cuadritos',
             meta: '00:32 · Registro 02',
             color: '#971b45',
-            video: '/videos/Variacion1/VID_20251007_193634-001.mp4',
-            poster: '/images/Variacion1/Images/IMG_7367.jpg',
-            icon: ICONS.film
+            youtubeId: 'Oulkgh0e-zw',
+            previewVideo: '',
+            poster: '',
+            icon: ICONS.archive
         },
         {
             id: 'v1-03',
             title: 'Proceso de maceración',
             meta: '01:04 · Registro 03',
             color: '#4a152b',
-            video: '/videos/Variacion1/VID_20251007_194620.mp4',
-            poster: '/images/Variacion1/Images/IMG_7377.jpg',
+            youtubeId: '3OaHSuMWk0o',
+            previewVideo: '',
+            poster: '',
             icon: ICONS.film
         }
     ],
@@ -42,99 +52,245 @@ const VIDEO_COLLECTIONS = {
     'variacion-2': [
         {
             id: 'v1-01',
-            title: 'Cortar rebanadas',
-            meta: '00:46 · Registro 01',
+            title: '',
+            meta: '03:13 · Registro 01',
             color: '#6b2441',
-            video: '/videos/Variacion2/VID_20251118_185109.mp4',
-            poster: '/images/Variacion1/Images/IMG_7347.jpg',
-            icon: ICONS.film
+            youtubeId: '-mTMcEJQa0c',
+            previewVideo: '',
+            poster: '',
+            icon: ICONS.spark
         },
         {
             id: 'v1-02',
-            title: 'Cortar cuadritos',
-            meta: '00:32 · Registro 02',
+            title: '',
+            meta: '08:28 · Registro 02',
             color: '#971b45',
-            video: '/videos/Variacion2/VID_20251118_192635.mp4',
-            poster: '/images/Variacion1/Images/IMG_7367.jpg',
-            icon: ICONS.film
+            youtubeId: '6b8Admb-GvA',
+            previewVideo: '',
+            poster: '',
+            icon: ICONS.archive
         },
         {
             id: 'v1-03',
-            title: 'Proceso de maceración',
-            meta: '01:04 · Registro 03',
+            title: '',
+            meta: '10:07 · Registro 03',
             color: '#4a152b',
-            video: '/videos/Variacion2/VID_20251118_194131.mp4',
-            poster: '/images/Variacion1/Images/IMG_7377.jpg',
+            youtubeId: 'C1wwzlElemA',
+            previewVideo: '',
+            poster: '',
             icon: ICONS.film
         },
         {
             id: 'v1-04',
-            title: 'Proceso de maceración',
-            meta: '01:04 · Registro 04',
+            title: '',
+            meta: '26:16 · Registro 04',
             color: '#4a152b',
-            video: '/videos/Variacion2/VID_20251118_200757.mp4',
-            poster: '/images/Variacion1/Images/IMG_7377.jpg',
-            icon: ICONS.film
+            youtubeId: 'vnJ3xvfp8II',
+            previewVideo: '',
+            poster: '',
+            icon: ICONS.wave
         },
         {
             id: 'v1-05',
-            title: 'Proceso de maceración',
-            meta: '01:04 · Registro 05',
+            title: '',
+            meta: '06:52 · Registro 05',
             color: '#4a152b',
-            video: '/videos/Variacion2/VID_20251118_210329.mp4',
-            poster: '/images/Variacion1/Images/IMG_7377.jpg',
-            icon: ICONS.film
+            youtubeId: '1cDitBUsRSM',
+            previewVideo: '',
+            poster: '',
+            icon: ICONS.spark
         }
     ],
 
     'variacion-3': [
         {
             id: 'v1-01',
-            title: 'Cortar rebanadas',
-            meta: '00:46 · Registro 01',
+            title: '',
+            meta: '03:13 · Registro 01',
             color: '#6b2441',
-            video: '/videos/Variacion3/VID_20251126_172006.mp4',
-            poster: '/images/Variacion1/Images/IMG_7347.jpg',
-            icon: ICONS.film
+            youtubeId: '9ruD6bXYiJU',
+            previewVideo: '',
+            poster: '',
+            icon: ICONS.spark
         },
         {
             id: 'v1-02',
-            title: 'Cortar cuadritos',
-            meta: '00:32 · Registro 02',
+            title: '',
+            meta: '08:28 · Registro 02',
             color: '#971b45',
-            video: '/videos/Variacion3/VID_20251126_173227.mp4',
-            poster: '/images/Variacion1/Images/IMG_7367.jpg',
-            icon: ICONS.film
+            youtubeId: 'a-n3BXZ5NpI',
+            previewVideo: '',
+            poster: '',
+            icon: ICONS.archive
         },
         {
             id: 'v1-03',
-            title: 'Proceso de maceración',
-            meta: '01:04 · Registro 03',
+            title: '',
+            meta: '10:07 · Registro 03',
             color: '#4a152b',
-            video: '/videos/Variacion3/VID_20251126_203620.mp4',
-            poster: '/images/Variacion1/Images/IMG_7377.jpg',
+            youtubeId: '-Yfh-4fBU5E',
+            previewVideo: '',
+            poster: '',
             icon: ICONS.film
         },
         {
             id: 'v1-04',
-            title: 'Proceso de maceración',
-            meta: '01:04 · Registro 04',
+            title: '',
+            meta: '26:16 · Registro 04',
             color: '#4a152b',
-            video: '/videos/Variacion3/Video Proceso.mp4',
-            poster: '/images/Variacion1/Images/IMG_7377.jpg',
-            icon: ICONS.film
+            youtubeId: 'ifXA0N1ZXD4',
+            previewVideo: '',
+            poster: '',
+            icon: ICONS.wave
         },
         {
             id: 'v1-05',
-            title: 'Proceso de maceración',
-            meta: '01:04 · Registro 05',
+            title: '',
+            meta: '06:52 · Registro 05',
             color: '#4a152b',
-            video: '/videos/Variacion3/VID_20251126_184354.mp4',
-            poster: '/images/Variacion1/Images/IMG_7377.jpg',
+            youtubeId: 'YO-zwrS9GPE',
+            previewVideo: '',
+            poster: '',
+            icon: ICONS.spark
+        }
+    ],
+
+    'itinerancia-1': [
+        {
+            id: 'v1-01',
+            title: '',
+            meta: '03:13 · Registro 01',
+            color: '#6b2441',
+            youtubeId: 'UnoaN5EEqBM',
+            previewVideo: '',
+            poster: '',
+            icon: ICONS.spark
+        }
+    ],
+
+    'itinerancia-2': [
+        {
+            id: 'v1-01',
+            title: '',
+            meta: '03:13 · Registro 01',
+            color: '#6b2441',
+            youtubeId: 'MQgfUIpLM04',
+            previewVideo: '',
+            poster: '',
+            icon: ICONS.spark
+        }
+    ],
+
+    'itinerancia-3': [
+        {
+            id: 'v1-01',
+            title: '',
+            meta: '03:13 · Registro 01',
+            color: '#6b2441',
+            youtubeId: 'Rvx8MUG80ps',
+            previewVideo: '',
+            poster: '',
+            icon: ICONS.spark
+        },
+        {
+            id: 'v1-02',
+            title: '',
+            meta: '08:28 · Registro 02',
+            color: '#971b45',
+            youtubeId: 'PF35ardTXvY',
+            previewVideo: '',
+            poster: '',
+            icon: ICONS.archive
+        }
+    ],
+
+    'itinerancia-5': [
+        {
+            id: 'v1-01',
+            title: '',
+            meta: '03:13 · Registro 01',
+            color: '#6b2441',
+            youtubeId: '4TXN-3-ltzc',
+            previewVideo: '',
+            poster: '',
+            icon: ICONS.spark
+        },
+        {
+            id: 'v1-02',
+            title: '',
+            meta: '00:42 · Registro 02',
+            color: '#971b45',
+            youtubeId: 'wfFH2jMoH5o',
+            previewVideo: '',
+            poster: '',
+            icon: ICONS.archive
+        },
+        {
+            id: 'v1-03',
+            title: '',
+            meta: '02:37 · Registro 03',
+            color: '#4a152b',
+            youtubeId: 'mhygW6ZiH5Y',
+            previewVideo: '',
+            poster: '',
             icon: ICONS.film
         }
+    ],
+
+    'itinerancia-6': [
+        {
+            id: 'v1-01',
+            title: '',
+            meta: '00:16 · Registro 01',
+            color: '#6b2441',
+            youtubeId: 'z1SrqvnvhN0',
+            previewVideo: '',
+            poster: '',
+            icon: ICONS.spark
+        },
+        {
+            id: 'v1-02',
+            title: '',
+            meta: '00:13 · Registro 02',
+            color: '#971b45',
+            youtubeId: '-Ba1AgPWfj4',
+            previewVideo: '',
+            poster: '',
+            icon: ICONS.archive
+        },
+        {
+            id: 'v1-03',
+            title: '',
+            meta: '02:16 · Registro 03',
+            color: '#4a152b',
+            youtubeId: 'g68VjwCG3v8',
+            previewVideo: '',
+            poster: '',
+            icon: ICONS.film
+        },
+        {
+            id: 'v1-04',
+            title: '',
+            meta: '26:16 · Registro 04',
+            color: '#4a152b',
+            youtubeId: 'PWin1zxFvUU',
+            previewVideo: '',
+            poster: '',
+            icon: ICONS.wave
+        },
+        {
+            id: 'v1-05',
+            title: '',
+            meta: '00:58 · Registro 05',
+            color: '#4a152b',
+            youtubeId: 'LKV776b_zGs',
+            previewVideo: '',
+            poster: '',
+            icon: ICONS.spark
+        }
     ]
-    // Add 'variacion-2', 'variacion-3', 'itinerancia-1', etc. here with their own arrays
+
+    // Add 'variacion-2', 'variacion-3', 'itinerancia-1', etc. with any number of videos
 };
 
 const DEFAULT_COLLECTION = VIDEO_COLLECTIONS['variacion-1'];
@@ -150,51 +306,72 @@ export function initVideoCards() {
 
     const player = window.Plyr && videoEl
         ? new window.Plyr(videoEl, {
-              controls: ['play-large', 'play', 'progress', 'current-time', 'duration', 'mute', 'volume', 'settings', 'fullscreen']
+              controls: ['play-large', 'play', 'progress', 'current-time', 'duration', 'mute', 'volume', 'fullscreen'],
+              youtube: {
+                  noCookie: true,
+                  rel: 0,
+                  showinfo: 0,
+                  modestbranding: 1
+              }
           })
         : null;
 
-    const instances = [];
+    const previewObserver = new IntersectionObserver(
+        (entries) => {
+            entries.forEach((entry) => {
+                const vid = entry.target;
+                if (entry.isIntersecting) {
+                    if (!vid.src && vid.dataset.src) {
+                        vid.src = vid.dataset.src;
+                    }
+                    vid.play().catch(() => {});
+                } else {
+                    vid.pause();
+                }
+            });
+        },
+        { rootMargin: '250px 0px' }
+    );
 
     function pauseAllPreviews() {
         document.querySelectorAll('.card-video-bg video').forEach((vid) => vid.pause());
     }
 
     function resumeVisiblePreviews() {
-        instances.forEach((instance) => instance.render());
+        document.querySelectorAll('.card-video-bg video').forEach((vid) => {
+            if (vid.src) vid.play().catch(() => {});
+        });
     }
 
     function openVideoModal(card) {
-        if (!playerModal || !videoEl) return;
+        const cleanId = extractYouTubeId(card.youtubeId);
+        if (!playerModal || !player || !cleanId) return;
+
         pauseAllPreviews();
         document.documentElement.style.setProperty('--active-accent', card.color);
         if (modalTitle) {
             modalTitle.textContent = `${card.title} — ${card.meta}`;
         }
 
-        if (player) {
-            player.source = {
-                type: 'video',
-                title: card.title,
-                poster: card.poster,
-                sources: [{ src: card.video, type: 'video/mp4' }]
-            };
-            playerModal.classList.add('open');
-            player.play().catch(() => {});
-        } else {
-            videoEl.src = card.video;
-            videoEl.poster = card.poster;
-            playerModal.classList.add('open');
-            videoEl.play().catch(() => {});
-        }
+        player.source = {
+            type: 'video',
+            title: card.title,
+            sources: [
+                {
+                    src: cleanId,
+                    provider: 'youtube'
+                }
+            ]
+        };
+
+        playerModal.classList.add('open');
+        player.play().catch(() => {});
     }
 
     function closeVideoModal() {
         if (!playerModal) return;
         if (player) {
             player.stop();
-        } else if (videoEl) {
-            videoEl.pause();
         }
         playerModal.classList.remove('open');
         resumeVisiblePreviews();
@@ -210,139 +387,95 @@ export function initVideoCards() {
         }
     });
 
+    function buildCardMedia(card) {
+        const cleanId = extractYouTubeId(card.youtubeId);
+        const fallbackPoster = cleanId ? `https://i.ytimg.com/vi/${cleanId}/hqdefault.jpg` : '';
+        const posterSrc = card.poster || fallbackPoster;
+
+        if (card.previewVideo) {
+            return `
+                <div class="card-video-bg">
+                    <video data-src="${card.previewVideo}" poster="${posterSrc}" loop muted playsinline preload="none"></video>
+                </div>
+            `;
+        }
+        if (posterSrc) {
+            return `
+                <div class="card-video-bg">
+                    <img src="${posterSrc}" alt="" loading="lazy">
+                </div>
+            `;
+        }
+        return `<div class="card-video-bg"></div>`;
+    }
+
     showcases.forEach((container) => {
         const key = container.dataset.videoShowcase;
         const cards = VIDEO_COLLECTIONS[key] || DEFAULT_COLLECTION;
         let activeId = null;
 
-        container.innerHTML = `
-            <div class="vc-stack">
-                <div class="vc-expanded-slot"></div>
-                <div class="vc-grid"></div>
-            </div>
-        `;
-
-        const expandedSlot = container.querySelector('.vc-expanded-slot');
+        container.innerHTML = `<div class="vc-grid" data-count="${cards.length}"></div>`;
         const cardsGrid = container.querySelector('.vc-grid');
 
-        function bindPreviewPlayback(scopeEl) {
-            const vid = scopeEl.querySelector('.card-video-bg video');
-            if (!vid) return;
+        cardsGrid.innerHTML = cards
+            .map(
+                (card) => `
+                <article class="vc-card" data-id="${card.id}" tabindex="0" role="button" aria-label="Reproducir ${card.title}" style="--card-color: ${card.color};">
+                    ${buildCardMedia(card)}
+                    <div class="vc-card-top">
+                        <div class="vc-card-icon">${card.icon}</div>
+                        <span class="vc-play-badge" aria-hidden="true">&#9654;</span>
+                    </div>
+                    <div class="vc-card-bottom">
+                        <h4 class="vc-card-title">${card.title}</h4>
+                        <p class="vc-card-meta">${card.meta}</p>
+                    </div>
+                </article>
+            `
+            )
+            .join('');
 
-            vid.muted = true;
-            vid.loop = true;
-            vid.playsInline = true;
-            vid.play().catch(() => {});
+        cardsGrid.querySelectorAll('.vc-card').forEach((el) => {
+            const vid = el.querySelector('.card-video-bg video');
+            if (vid) {
+                vid.muted = true;
+                vid.loop = true;
+                vid.playsInline = true;
+                previewObserver.observe(vid);
 
-            scopeEl.addEventListener('mouseenter', () => {
-                vid.play().catch(() => {});
-            });
-
-            scopeEl.addEventListener('mouseleave', () => {
-                if (!scopeEl.classList.contains('vc-expanded-card')) {
-                    vid.currentTime = 0;
-                }
-            });
-        }
-
-        function render() {
-            const activeCard = cards.find((c) => c.id === activeId) || null;
-            const secondaryCards = activeId ? cards.filter((c) => c.id !== activeId) : cards;
-
-            if (activeCard) {
-                expandedSlot.innerHTML = `
-                    <article class="vc-expanded-card" style="--card-color: ${activeCard.color};">
-                        <div class="card-video-bg">
-                            <video src="${activeCard.video}" poster="${activeCard.poster}" autoplay loop muted playsinline preload="metadata"></video>
-                        </div>
-                        <div class="vc-expanded-top">
-                            <div class="vc-icon-circle">${activeCard.icon}</div>
-                            <button type="button" class="vc-pill-btn vc-collapse-btn" aria-label="Contraer tarjeta">
-                                Contraer
-                            </button>
-                        </div>
-                        <div class="vc-expanded-bottom">
-                            <div class="vc-text-group">
-                                <h4 class="vc-expanded-title">${activeCard.title}</h4>
-                                <p class="vc-expanded-meta">${activeCard.meta}</p>
-                            </div>
-                            <button type="button" class="vc-pill-btn vc-pill-btn--play" aria-label="Reproducir ${activeCard.title}">
-                                Reproducir &#9654;
-                            </button>
-                        </div>
-                    </article>
-                `;
-
-                const expandedEl = expandedSlot.querySelector('.vc-expanded-card');
-                bindPreviewPlayback(expandedEl);
-
-                expandedSlot.querySelector('.vc-collapse-btn').addEventListener('click', (event) => {
-                    event.stopPropagation();
-                    activeId = null;
-                    render();
-                    requestAnimationFrame(() => refreshScrollTrigger());
-                });
-
-                expandedSlot.querySelector('.vc-pill-btn--play').addEventListener('click', (event) => {
-                    event.stopPropagation();
-                    openVideoModal(activeCard);
-                });
-            } else {
-                expandedSlot.innerHTML = '';
-            }
-
-            cardsGrid.classList.toggle('is-compact', Boolean(activeId));
-            cardsGrid.innerHTML = secondaryCards
-                .map(
-                    (card) => `
-                    <article class="vc-mini-card" data-id="${card.id}" tabindex="0" role="button" aria-label="Expandir ${card.title}" style="--card-color: ${card.color};">
-                        <div class="card-video-bg">
-                            <video src="${card.video}" poster="${card.poster}" autoplay loop muted playsinline preload="metadata"></video>
-                        </div>
-                        <div class="vc-mini-top">
-                            <div class="vc-mini-icon">${card.icon}</div>
-                            <span class="vc-more-dot" aria-hidden="true">&bull;&bull;&bull;</span>
-                        </div>
-                        <div class="vc-mini-bottom">
-                            <h4 class="vc-mini-title">${card.title}</h4>
-                            <p class="vc-mini-meta">${card.meta}</p>
-                        </div>
-                    </article>
-                `
-                )
-                .join('');
-
-            cardsGrid.querySelectorAll('.vc-mini-card').forEach((el) => {
-                bindPreviewPlayback(el);
-
-                const selectCard = (event) => {
-                    event.stopPropagation();
-                    activeId = el.dataset.id;
-                    render();
-                    requestAnimationFrame(() => refreshScrollTrigger());
-                };
-
-                el.addEventListener('click', selectCard);
-                el.addEventListener('keydown', (event) => {
-                    if (event.key === 'Enter' || event.key === ' ') {
-                        event.preventDefault();
-                        selectCard(event);
+                el.addEventListener('mouseenter', () => {
+                    if (!vid.src && vid.dataset.src) {
+                        vid.src = vid.dataset.src;
                     }
+                    vid.play().catch(() => {});
                 });
-            });
-        }
 
-        container.addEventListener('click', (event) => {
-            if (event.target === container || event.target === cardsGrid) {
-                if (activeId) {
-                    activeId = null;
-                    render();
-                    requestAnimationFrame(() => refreshScrollTrigger());
-                }
+                el.addEventListener('mouseleave', () => {
+                    vid.currentTime = 0;
+                });
             }
+
+            const playCard = () => {
+                const chosen = cards.find((c) => c.id === el.dataset.id);
+                if (!chosen) return;
+
+                activeId = chosen.id;
+                cardsGrid.querySelectorAll('.vc-card').forEach((cardEl) => {
+                    cardEl.classList.toggle('is-active', cardEl.dataset.id === activeId);
+                });
+
+                openVideoModal(chosen);
+            };
+
+            el.addEventListener('click', playCard);
+            el.addEventListener('keydown', (event) => {
+                if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    playCard();
+                }
+            });
         });
 
-        instances.push({ render });
-        render();
+        requestAnimationFrame(() => refreshScrollTrigger());
     });
 }
