@@ -1,7 +1,7 @@
 /* --- FONTS & TOKENS --- */
 @font-face {
     font-family: 'Stampcraft';
-    src: url('/fonts/Stampcraft.otf') format('opentype');
+    src: url('../fonts/Stampcraft.otf') format('opentype');
     font-weight: normal;
     font-style: normal;
     font-display: swap;
@@ -9,7 +9,7 @@
 
 @font-face {
     font-family: 'Grift';
-    src: url('/fonts/grift-bold.otf') format('opentype');
+    src: url('../fonts/grift-bold.otf') format('opentype');
     font-weight: 700;
     font-style: normal;
     font-display: swap;
@@ -92,12 +92,12 @@ video {
 }
 
 .page-bg-layers::before {
-    background-image: url('/images/textura-1.jpeg');
+    background-image: url('../images/textura-1.jpeg');
     opacity: 0.24;
 }
 
 .page-bg-layers::after {
-    background-image: url('/images/Textura-2.png');
+    background-image: url('../images/Textura-2.png');
     opacity: 0.20;
 }
 
@@ -669,7 +669,6 @@ main section {
     width: 100%;
 }
 
-/* Adapt desktop columns strictly to the number of videos in each section */
 @media (min-width: 640px) {
     .vc-grid[data-count="2"],
     .vc-grid[data-count="4"] {
@@ -896,47 +895,6 @@ main section {
     background: var(--color-crimson);
 }
 
-.video-item img,
-.video-item video,
-.video-item iframe {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border: 0;
-}
-
-.video-grid > :nth-child(n+4) {
-    display: none;
-}
-
-.video-grid.expanded > :nth-child(n+4) {
-    display: flex;
-}
-
-.expand-btn {
-    margin-top: 8px;
-    padding: 10px 20px;
-    background: transparent;
-    border: 1.5px solid var(--color-crimson);
-    border-radius: 6px;
-    color: var(--color-crimson);
-    font-family: var(--font-body);
-    font-size: 15px;
-    font-weight: 700;
-    letter-spacing: 0.5px;
-    cursor: pointer;
-    transition: background-color 0.2s, color 0.2s;
-}
-
-.expand-btn:hover,
-.expand-btn:focus-visible {
-    background: var(--color-crimson);
-    color: var(--color-cream);
-}
-
-
-/* --- ARCHIVO AUDIOVISUAL (GIF / VIDEO GRID) --- */
-/* --- ARCHIVO AUDIOVISUAL (GIF / VIDEO GRID BUTTONS) --- */
 /* --- ARCHIVO AUDIOVISUAL (GIF VARIATION CARDS) --- */
 .variation-gif-grid {
     position: relative;
@@ -961,6 +919,7 @@ main section {
     color: var(--color-beetroot);
     font-family: var(--font-body);
     text-align: left;
+    text-decoration: none;
     cursor: pointer;
     transition:
         transform 0.35s var(--spring),
@@ -1168,53 +1127,6 @@ body.intro-locked {
     filter: saturate(1.05) contrast(1.12);
     mix-blend-mode: multiply;
 }
-
-/* --- OUTRO VIDEO SECTION --- */
-.outro-video-frame {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    max-height: 76vh;
-    border-radius: 20px;
-    overflow: hidden;
-    background-color: #1a0810;
-    border: 1.5px solid var(--border-subtle);
-    box-shadow: var(--shadow-soft);
-}
-
-.outro-video-frame video {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-}
-
-.outro-video-overlay {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-    gap: 14px;
-    padding: 24px;
-    background: rgba(43, 13, 25, 0.52);
-    backdrop-filter: blur(6px);
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.35s ease;
-}
-
-.outro-video-overlay.is-visible {
-    opacity: 1;
-    pointer-events: auto;
-}
-
-.outro-top-link {
-    background-color: var(--color-crimson);
-    text-decoration: none;
-}
-
 
 /* --- CREDITS & CONTACT SECTION --- */
 .credits-grid {
@@ -1447,12 +1359,5 @@ body.intro-locked {
         flex: none;
         max-width: 100%;
         max-height: none;
-    }
-}
-
-@media (min-width: 1024px) {
-    .vc-grid,
-    .vc-grid.is-compact {
-        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
     }
 }

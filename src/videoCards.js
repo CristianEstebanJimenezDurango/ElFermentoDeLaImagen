@@ -51,8 +51,8 @@ const VIDEO_COLLECTIONS = {
 
     'variacion-2': [
         {
-            id: 'v1-01',
-            title: '',
+            id: 'v2-01',
+            title: 'Registro audiovisual 01',
             meta: '03:13 · Registro 01',
             color: '#6b2441',
             youtubeId: '-mTMcEJQa0c',
@@ -61,8 +61,8 @@ const VIDEO_COLLECTIONS = {
             icon: ICONS.spark
         },
         {
-            id: 'v1-02',
-            title: '',
+            id: 'v2-02',
+            title: 'Registro audiovisual 02',
             meta: '08:28 · Registro 02',
             color: '#971b45',
             youtubeId: '6b8Admb-GvA',
@@ -71,8 +71,8 @@ const VIDEO_COLLECTIONS = {
             icon: ICONS.archive
         },
         {
-            id: 'v1-03',
-            title: '',
+            id: 'v2-03',
+            title: 'Registro audiovisual 03',
             meta: '10:07 · Registro 03',
             color: '#4a152b',
             youtubeId: 'C1wwzlElemA',
@@ -81,8 +81,8 @@ const VIDEO_COLLECTIONS = {
             icon: ICONS.film
         },
         {
-            id: 'v1-04',
-            title: '',
+            id: 'v2-04',
+            title: 'Registro audiovisual 04',
             meta: '26:16 · Registro 04',
             color: '#4a152b',
             youtubeId: 'vnJ3xvfp8II',
@@ -91,8 +91,8 @@ const VIDEO_COLLECTIONS = {
             icon: ICONS.wave
         },
         {
-            id: 'v1-05',
-            title: '',
+            id: 'v2-05',
+            title: 'Registro audiovisual 05',
             meta: '06:52 · Registro 05',
             color: '#4a152b',
             youtubeId: '1cDitBUsRSM',
@@ -104,8 +104,8 @@ const VIDEO_COLLECTIONS = {
 
     'variacion-3': [
         {
-            id: 'v1-01',
-            title: '',
+            id: 'v3-01',
+            title: 'Registro audiovisual 01',
             meta: '03:13 · Registro 01',
             color: '#6b2441',
             youtubeId: '9ruD6bXYiJU',
@@ -114,8 +114,8 @@ const VIDEO_COLLECTIONS = {
             icon: ICONS.spark
         },
         {
-            id: 'v1-02',
-            title: '',
+            id: 'v3-02',
+            title: 'Registro audiovisual 02',
             meta: '08:28 · Registro 02',
             color: '#971b45',
             youtubeId: 'a-n3BXZ5NpI',
@@ -124,8 +124,8 @@ const VIDEO_COLLECTIONS = {
             icon: ICONS.archive
         },
         {
-            id: 'v1-03',
-            title: '',
+            id: 'v3-03',
+            title: 'Registro audiovisual 03',
             meta: '10:07 · Registro 03',
             color: '#4a152b',
             youtubeId: '-Yfh-4fBU5E',
@@ -134,8 +134,8 @@ const VIDEO_COLLECTIONS = {
             icon: ICONS.film
         },
         {
-            id: 'v1-04',
-            title: '',
+            id: 'v3-04',
+            title: 'Registro audiovisual 04',
             meta: '26:16 · Registro 04',
             color: '#4a152b',
             youtubeId: 'ifXA0N1ZXD4',
@@ -144,8 +144,8 @@ const VIDEO_COLLECTIONS = {
             icon: ICONS.wave
         },
         {
-            id: 'v1-05',
-            title: '',
+            id: 'v3-05',
+            title: 'Registro audiovisual 05',
             meta: '06:52 · Registro 05',
             color: '#4a152b',
             youtubeId: 'YO-zwrS9GPE',
@@ -157,8 +157,8 @@ const VIDEO_COLLECTIONS = {
 
     'itinerancia-1': [
         {
-            id: 'v1-01',
-            title: '',
+            id: 'i1-01',
+            title: 'Registro audiovisual 01',
             meta: '03:13 · Registro 01',
             color: '#6b2441',
             youtubeId: 'UnoaN5EEqBM',
@@ -170,8 +170,8 @@ const VIDEO_COLLECTIONS = {
 
     'itinerancia-2': [
         {
-            id: 'v1-01',
-            title: '',
+            id: 'i2-01',
+            title: 'Registro audiovisual 01',
             meta: '03:13 · Registro 01',
             color: '#6b2441',
             youtubeId: 'MQgfUIpLM04',
@@ -183,8 +183,8 @@ const VIDEO_COLLECTIONS = {
 
     'itinerancia-3': [
         {
-            id: 'v1-01',
-            title: '',
+            id: 'i3-01',
+            title: 'Registro audiovisual 01',
             meta: '03:13 · Registro 01',
             color: '#6b2441',
             youtubeId: 'Rvx8MUG80ps',
@@ -193,8 +193,8 @@ const VIDEO_COLLECTIONS = {
             icon: ICONS.spark
         },
         {
-            id: 'v1-02',
-            title: '',
+            id: 'i3-02',
+            title: 'Registro audiovisual 02',
             meta: '08:28 · Registro 02',
             color: '#971b45',
             youtubeId: 'PF35ardTXvY',
@@ -206,8 +206,8 @@ const VIDEO_COLLECTIONS = {
 
     'itinerancia-5': [
         {
-            id: 'v1-01',
-            title: '',
+            id: 'i5-01',
+            title: 'Registro audiovisual 01',
             meta: '03:13 · Registro 01',
             color: '#6b2441',
             youtubeId: '4TXN-3-ltzc',
@@ -216,8 +216,8 @@ const VIDEO_COLLECTIONS = {
             icon: ICONS.spark
         },
         {
-            id: 'v1-02',
-            title: '',
+            id: 'i5-02',
+            title: 'Registro audiovisual 02',
             meta: '00:42 · Registro 02',
             color: '#971b45',
             youtubeId: 'wfFH2jMoH5o',
@@ -226,8 +226,8 @@ const VIDEO_COLLECTIONS = {
             icon: ICONS.archive
         },
         {
-            id: 'v1-03',
-            title: '',
+            id: 'i5-03',
+            title: 'Registro audiovisual 03',
             meta: '02:37 · Registro 03',
             color: '#4a152b',
             youtubeId: 'mhygW6ZiH5Y',
@@ -239,8 +239,8 @@ const VIDEO_COLLECTIONS = {
 
     'itinerancia-6': [
         {
-            id: 'v1-01',
-            title: '',
+            id: 'i6-01',
+            title: 'Registro audiovisual 01',
             meta: '00:16 · Registro 01',
             color: '#6b2441',
             youtubeId: 'z1SrqvnvhN0',
@@ -249,8 +249,8 @@ const VIDEO_COLLECTIONS = {
             icon: ICONS.spark
         },
         {
-            id: 'v1-02',
-            title: '',
+            id: 'i6-02',
+            title: 'Registro audiovisual 02',
             meta: '00:13 · Registro 02',
             color: '#971b45',
             youtubeId: '-Ba1AgPWfj4',
@@ -259,8 +259,8 @@ const VIDEO_COLLECTIONS = {
             icon: ICONS.archive
         },
         {
-            id: 'v1-03',
-            title: '',
+            id: 'i6-03',
+            title: 'Registro audiovisual 03',
             meta: '02:16 · Registro 03',
             color: '#4a152b',
             youtubeId: 'g68VjwCG3v8',
@@ -269,8 +269,8 @@ const VIDEO_COLLECTIONS = {
             icon: ICONS.film
         },
         {
-            id: 'v1-04',
-            title: '',
+            id: 'i6-04',
+            title: 'Registro audiovisual 04',
             meta: '26:16 · Registro 04',
             color: '#4a152b',
             youtubeId: 'PWin1zxFvUU',
@@ -279,8 +279,8 @@ const VIDEO_COLLECTIONS = {
             icon: ICONS.wave
         },
         {
-            id: 'v1-05',
-            title: '',
+            id: 'i6-05',
+            title: 'Registro audiovisual 05',
             meta: '00:58 · Registro 05',
             color: '#4a152b',
             youtubeId: 'LKV776b_zGs',
@@ -289,8 +289,6 @@ const VIDEO_COLLECTIONS = {
             icon: ICONS.spark
         }
     ]
-
-    // Add 'variacion-2', 'variacion-3', 'itinerancia-1', etc. with any number of videos
 };
 
 const DEFAULT_COLLECTION = VIDEO_COLLECTIONS['variacion-1'];
@@ -347,15 +345,16 @@ export function initVideoCards() {
         const cleanId = extractYouTubeId(card.youtubeId);
         if (!playerModal || !player || !cleanId) return;
 
+        const safeTitle = (card.title || '').trim();
         pauseAllPreviews();
         document.documentElement.style.setProperty('--active-accent', card.color);
         if (modalTitle) {
-            modalTitle.textContent = `${card.title} — ${card.meta}`;
+            modalTitle.textContent = safeTitle ? `${safeTitle} — ${card.meta}` : card.meta;
         }
 
         player.source = {
             type: 'video',
-            title: card.title,
+            title: safeTitle || 'Registro audiovisual',
             sources: [
                 {
                     src: cleanId,
@@ -418,21 +417,22 @@ export function initVideoCards() {
         const cardsGrid = container.querySelector('.vc-grid');
 
         cardsGrid.innerHTML = cards
-            .map(
-                (card) => `
-                <article class="vc-card" data-id="${card.id}" tabindex="0" role="button" aria-label="Reproducir ${card.title}" style="--card-color: ${card.color};">
-                    ${buildCardMedia(card)}
-                    <div class="vc-card-top">
-                        <div class="vc-card-icon">${card.icon}</div>
-                        <span class="vc-play-badge" aria-hidden="true">&#9654;</span>
-                    </div>
-                    <div class="vc-card-bottom">
-                        <h4 class="vc-card-title">${card.title}</h4>
-                        <p class="vc-card-meta">${card.meta}</p>
-                    </div>
-                </article>
-            `
-            )
+            .map((card) => {
+                const displayTitle = (card.title || '').trim() || 'Registro audiovisual';
+                return `
+                    <article class="vc-card" data-id="${card.id}" tabindex="0" role="button" aria-label="Reproducir ${displayTitle}" style="--card-color: ${card.color};">
+                        ${buildCardMedia(card)}
+                        <div class="vc-card-top">
+                            <div class="vc-card-icon">${card.icon}</div>
+                            <span class="vc-play-badge" aria-hidden="true">&#9654;</span>
+                        </div>
+                        <div class="vc-card-bottom">
+                            <h4 class="vc-card-title">${displayTitle}</h4>
+                            <p class="vc-card-meta">${card.meta}</p>
+                        </div>
+                    </article>
+                `;
+            })
             .join('');
 
         cardsGrid.querySelectorAll('.vc-card').forEach((el) => {
