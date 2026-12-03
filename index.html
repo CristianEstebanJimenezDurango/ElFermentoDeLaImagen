@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#edeee1">
+    <title>El Fermento de la Imagen</title>
+    <link rel="stylesheet" href="https://cdn.plyr.io/3.7.8/plyr.css">
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+  <script type="module" crossorigin src="./assets/index-CwXV1bq0.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CEijTaw3.css">
+</head>
+<body>
+
+    <!-- Intro fullscreen overlay -->
+    <div id="intro-video-screen" class="intro-video-screen" role="dialog" aria-modal="true" aria-label="Video de introducción">
+        <video id="intro-video" class="intro-video-media" playsinline muted loop autoplay preload="auto">
+            <source src="videos/IntroOutroBackground.mp4" type="video/mp4">
+        </video>
+        <div class="intro-video-controls">
+            <button type="button" id="skip-intro-btn" class="menu-pill-btn" onclick="window.__closeIntroVideo && window.__closeIntroVideo()">Entrar al archivo →</button>
+        </div>
+    </div>
+    <script>
+        window.__closeIntroVideo = function () {
+            var screen = document.getElementById('intro-video-screen');
+            var introVid = document.getElementById('intro-video');
+            var bgVid = document.getElementById('bg-loop-video');
+            document.body.classList.remove('intro-locked');
+            if (introVid) introVid.pause();
+            if (bgVid) bgVid.play().catch(function () {});
+            if (screen && !screen.classList.contains('is-hidden')) {
+                screen.classList.add('is-hidden');
+                setTimeout(function () {
+                    if (screen.parentNode) screen.parentNode.removeChild(screen);
+                }, 650);
+            }
+        };
+    </script>
+
+    <!-- Ambient background video -->
+    <div class="page-bg-video" aria-hidden="true">
+        <video id="bg-loop-video" playsinline muted loop autoplay preload="metadata">
+            <source src="videos/IntroOutroBackground.mp4" type="video/mp4">
+        </video>
+    </div>
+
+    <div class="page-bg-layers" aria-hidden="true"></div>
+    <button id="burger-btn" class="menu-pill-btn" type="button" aria-label="Abrir navegación" aria-controls="side-menu" aria-expanded="false">Menú</button>
+
+    <nav id="side-menu" aria-label="Navegación principal" inert>
+        <div class="menu-header">
+            <button id="close-btn" class="menu-pill-btn" type="button" aria-label="Cerrar navegación">Cerrar</button>
+        </div>
+
+        <ul class="menu-primary">
+            <li><a href="#inicio">Inicio</a></li>
+            <li class="menu-section">Variaciones</li>
+            <li><a href="#variacion-1">Variación I</a></li>
+            <li><a href="#variacion-2">Variación II</a></li>
+            <li><a href="#variacion-3">Variación III</a></li>
+            <li class="menu-section">Itinerancias</li>
+            <li><a href="#itinerancia-1">Itinerancia I</a></li>
+            <li><a href="#itinerancia-2">Itinerancia II</a></li>
+            <li><a href="#itinerancia-3">Itinerancia III</a></li>
+            <li><a href="#itinerancia-4">Itinerancia IV</a></li>
+            <li><a href="#itinerancia-5">Itinerancia V</a></li>
+            <li><a href="#itinerancia-6">Itinerancia VI</a></li>
+        </ul>
+
+        <div class="menu-footer">
+            <div class="menu-footer-col">
+                <a href="Documents/Resena.pdf" download>Reseña</a>
+                <a href="Documents/CatalogoFermento.pdf" download>Catalogo</a>
+            </div>
+            <div class="menu-footer-col">
+                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Twitter</a>
+                <a href="#creditos-contacto">Créditos y contacto</a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <section class="intro-section" id="inicio" aria-labelledby="intro-title">
+            <div class="scroll-stage">
+                <div id="pyramid-canvas" role="region" aria-label="Modelo 3D interactivo"></div>
+                <div class="intro-copy">
+                    <p class="eyebrow">Un archivo en movimiento</p>
+                    <h1 id="intro-title">El Fermento<br>de la Imagen</h1>
+                    <p>Recorre las variaciones e itinerancias del proyecto desplazándote por la página.</p>
+                    <a class="scroll-link" href="#archivo-audiovisual">Comenzar recorrido <span aria-hidden="true">↓</span></a>
+                </div>
+                <span class="intro-hint">También puedes girar el modelo 3D</span>
+            </div>
+        </section>
+
+        <section class="collection-section" id="archivo-audiovisual" aria-labelledby="archivo-title">
+            <div class="scroll-stage">
+                <div class="section-inner">
+                    <div class="section-intro">
+                        <p class="eyebrow">El proyecto</p>
+                        <h2 class="section-heading" id="archivo-title">Archivo audiovisual</h2>
+                        <p>Una entrada al archivo visual y audiovisual de El Fermento de la Imagen.</p>
+                    </div>
+
+                    <div class="variation-gif-grid">
+                        <a class="variation-gif-card" href="#variacion-1" aria-label="Ir a Variación I">
+                            <div class="variation-gif-media">
+                                <img src="videos/VideoGif1CortarRebanadas.gif" alt="Cortar rebanadas — registro audiovisual 1">
+                            </div>
+                            <div class="variation-gif-caption">
+                                <div class="variation-gif-text">
+                                    <span class="variation-gif-eyebrow">Variaciones · 01</span>
+                                    <span class="variation-gif-title">Variación I</span>
+                                </div>
+                                <span class="variation-gif-arrow" aria-hidden="true">↓</span>
+                            </div>
+                        </a>
+
+                        <a class="variation-gif-card" href="#variacion-2" aria-label="Ir a Variación II">
+                            <div class="variation-gif-media">
+                                <img src="videos/VideoGif2CortarCuadritos.gif" alt="Cortar cuadritos — registro audiovisual 2">
+                            </div>
+                            <div class="variation-gif-caption">
+                                <div class="variation-gif-text">
+                                    <span class="variation-gif-eyebrow">Variaciones · 02</span>
+                                    <span class="variation-gif-title">Variación II</span>
+                                </div>
+                                <span class="variation-gif-arrow" aria-hidden="true">↓</span>
+                            </div>
+                        </a>
+
+                        <a class="variation-gif-card" href="#variacion-3" aria-label="Ir a Variación III">
+                            <div class="variation-gif-media">
+                                <img src="videos/VideoGif3CortarMacerando.gif" alt="Cortar macerando — registro audiovisual 3">
+                            </div>
+                            <div class="variation-gif-caption">
+                                <div class="variation-gif-text">
+                                    <span class="variation-gif-eyebrow">Variaciones · 03</span>
+                                    <span class="variation-gif-title">Variación III</span>
+                                </div>
+                                <span class="variation-gif-arrow" aria-hidden="true">↓</span>
+                            </div>
+                        </a>
+                    </div>
+
+                    <a class="section-next" href="#variacion-1">Siguiente: Variación I <span aria-hidden="true">↓</span></a>
+                </div>
+            </div>
+        </section>
+
+        <section class="collection-section" id="variacion-1" aria-labelledby="variacion-1-title">
+            <div class="scroll-stage">
+                <div class="section-inner">
+                    <div class="section-intro">
+                        <p class="eyebrow">Variaciones · 01</p>
+                        <h2 class="section-heading" id="variacion-1-title">Variación I</h2>
+                    </div>
+
+                    <figure class="variation-poster">
+                        <img src="images/Variacion1/Variacion1.jpeg" alt="Póster Variación I" loading="lazy">
+                    </figure>
+
+                    <div class="media-section">
+                        <div class="slider-header">
+                            <h3 class="section-heading">Archivo visual</h3>
+                            <div class="slider-controls" aria-label="Controles de galería">
+                                <button class="slider-arrow" type="button" data-dir="-1" aria-label="Desplazar a la izquierda">←</button>
+                                <button class="slider-arrow" type="button" data-dir="1" aria-label="Desplazar a la derecha">→</button>
+                            </div>
+                        </div>
+
+                        <div class="full-bleed-slider" data-image-slider>
+                            <div class="image-slider-track" tabindex="0" role="region" aria-label="Galería fotográfica deslizable">
+                                <figure class="slider-card">
+                                    <img src="images/Variacion1/Images/IMG_20251006_231138.webp" alt="Registro fotográfico 1" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Variacion1/Images/IMG_20251006_231438.webp" alt="Registro fotográfico 2" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Variacion1/Images/IMG_20251006_231511.webp" alt="Registro fotográfico 3" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Variacion1/Images/IMG_20251006_231544.webp" alt="Registro fotográfico 4" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Variacion1/Images/IMG_20251006_231942.webp" alt="Registro fotográfico 5" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Variacion1/Images/IMG_20251006_232427.webp" alt="Registro fotográfico 6" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Variacion1/Images/IMG_20251007_181830.webp" alt="Registro fotográfico 7" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Variacion1/Images/IMG_20251007_185245.webp" alt="Registro fotográfico 8" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Variacion1/Images/IMG_20251007_185356.webp" alt="Registro fotográfico 9" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Variacion1/Images/IMG_20251007_185508.webp" alt="Registro fotográfico 10" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Variacion1/Images/IMG_20251007_190314.webp" alt="Registro fotográfico 11" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Variacion1/Images/IMG_20251007_191732.webp" alt="Registro fotográfico 12" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Variacion1/Images/IMG_20251007_193409.webp" alt="Registro fotográfico 13" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Variacion1/Images/IMG_20251007_193413.webp" alt="Registro fotográfico 14" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Variacion1/Images/IMG_20251007_193656.webp" alt="Registro fotográfico 15" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Variacion1/Images/IMG_20251007_194023.webp" alt="Registro fotográfico 16" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Variacion1/Images/IMG_20251007_194025.webp" alt="Registro fotográfico 17" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Variacion1/Images/IMG_20251007_194028.webp" alt="Registro fotográfico 18" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Variacion1/Images/IMG_20251007_201735.webp" alt="Registro fotográfico 19" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Variacion1/Images/IMG_20251007_201737.webp" alt="Registro fotográfico 20" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Variacion1/Images/IMG_20251017_012508.webp" alt="Registro fotográfico 21" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Variacion1/Images/IMG_20251017_012518.webp" alt="Registro fotográfico 22" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Variacion1/Images/IMG_20251017_012524.webp" alt="Registro fotográfico 23" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Variacion1/Images/IMG_20251017_012528.webp" alt="Registro fotográfico 24" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Variacion1/Images/IMG_20251017_012535.webp" alt="Registro fotográfico 25" draggable="false" decoding="async">
+                                </figure>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="text-section">
+                        <h3 class="section-heading">Sobre esta variación</h3>
+                        <p>Aquí puedes incluir el marco conceptual, histórico o semiótico de esta variación. Este espacio está diseñado para detallar el análisis de las grafías urbanas, las técnicas de composición y el contexto territorial que informan las imágenes y videos expuestos arriba.</p>
+                    </div>
+
+                    <div class="media-section">
+                        <h3 class="section-heading">Registros audiovisuales</h3>
+                        <div class="video-showcase" data-video-showcase="variacion-1"></div>
+                    </div>
+
+                    <div class="memorial-box">
+                        <div class="memorial-cover">
+                            <img src="images/Variacion1/Portada_doc.png" alt="Portada del libro de memorias" loading="lazy">
+                        </div>
+                        <div class="memorial-info">
+                            <h3 class="section-heading">Libro de memorias</h3>
+                            <p>Documento recopilatorio del archivo histórico y etnográfico de la intervención. Incluye transcripciones, mapeo geográfico y notas de campo.</p>
+                            <a href="Documents/Variacion1/20251007_MemoriasExperimento.pdf" download class="download-btn">Descargar PDF <span aria-hidden="true">↓</span></a>
+                        </div>
+                    </div>
+
+                    <a class="section-next" href="#variacion-2">Siguiente: Variación II <span aria-hidden="true">↓</span></a>
+                </div>
+            </div>
+        </section>
+
+        <section class="collection-section" id="variacion-2" aria-labelledby="variacion-2-title">
+            <div class="scroll-stage">
+                <div class="section-inner">
+                    <div class="section-intro">
+                        <p class="eyebrow">Variaciones · 02</p>
+                        <h2 class="section-heading" id="variacion-2-title">Variación II</h2>
+                    </div>
+
+                    <figure class="variation-poster">
+                        <img src="images/Variacion2/Variacion2_portada.jpeg" alt="Póster Variación II" loading="lazy">
+                    </figure>
+
+                    <div class="media-section">
+                        <div class="slider-header">
+                            <h3 class="section-heading">Archivo visual</h3>
+                            <div class="slider-controls" aria-label="Controles de galería">
+                                <button class="slider-arrow" type="button" data-dir="-1" aria-label="Desplazar a la izquierda">←</button>
+                                <button class="slider-arrow" type="button" data-dir="1" aria-label="Desplazar a la derecha">→</button>
+                            </div>
+                        </div>
+
+                        <div class="full-bleed-slider" data-image-slider>
+                            <div class="image-slider-track" tabindex="0" role="region" aria-label="Galería fotográfica deslizable">
+                                <figure class="slider-card">
+                                    <img src="images/Variacion2/Images/IMG_20251118_144424.webp" alt="Registro fotográfico 1" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Variacion2/Images/IMG_20251118_144429.webp" alt="Registro fotográfico 2" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Variacion2/Images/IMG_20251118_144548.webp" alt="Registro fotográfico 3" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Variacion2/Images/IMG_20251118_152813.webp" alt="Registro fotográfico 4" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Variacion2/Images/IMG_20251118_152816.webp" alt="Registro fotográfico 5" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Variacion2/Images/IMG_20251118_185027.webp" alt="Registro fotográfico 6" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Variacion2/Images/IMG_20251118_185046.webp" alt="Registro fotográfico 7" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Variacion2/Images/IMG_20251118_185052.webp" alt="Registro fotográfico 8" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Variacion2/Images/IMG_20251118_185820.webp" alt="Registro fotográfico 9" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Variacion2/Images/IMG_20251118_191809.webp" alt="Registro fotográfico 10" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Variacion2/Images/IMG_20251118_192113.webp" alt="Registro fotográfico 11" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Variacion2/Images/IMG_20251118_192116.webp" alt="Registro fotográfico 12" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Variacion2/Images/IMG_20251118_192118.webp" alt="Registro fotográfico 13" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Variacion2/Images/IMG_20251118_192119.webp" alt="Registro fotográfico 14" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Variacion2/Images/IMG_20251118_192352.webp" alt="Registro fotográfico 15" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Variacion2/Images/IMG_20251118_192648.webp" alt="Registro fotográfico 16" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Variacion2/Images/IMG_20251118_192701.webp" alt="Registro fotográfico 17" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Variacion2/Images/IMG_20251118_193050.webp" alt="Registro fotográfico 18" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Variacion2/Images/IMG_20251118_193756_1.webp" alt="Registro fotográfico 19" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Variacion2/Images/IMG_20251118_193857.webp" alt="Registro fotográfico 20" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Variacion2/Images/IMG_20251118_193859.webp" alt="Registro fotográfico 21" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Variacion2/Images/IMG_20251118_193901.webp" alt="Registro fotográfico 22" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Variacion2/Images/IMG_20251118_193910.webp" alt="Registro fotográfico 23" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Variacion2/Images/IMG_20251118_194521.webp" alt="Registro fotográfico 24" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Variacion2/Images/IMG_20251118_195932.webp" alt="Registro fotográfico 25" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Variacion2/Images/IMG_20251118_205024.webp" alt="Registro fotográfico 26" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Variacion2/Images/IMG_20251118_205038.webp" alt="Registro fotográfico 27" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Variacion2/Images/IMG_20251118_205358.webp" alt="Registro fotográfico 28" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Variacion2/Images/IMG_20251118_210111.webp" alt="Registro fotográfico 29" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Variacion2/Images/IMG_20251118_210113.webp" alt="Registro fotográfico 30" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Variacion2/Images/IMG_20251118_210215.webp" alt="Registro fotográfico 31" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Variacion2/Images/IMG_20251118_210301.webp" alt="Registro fotográfico 32" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Variacion2/Images/IMG_20251118_210304.webp" alt="Registro fotográfico 33" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Variacion2/Images/IMG_20251119_003629.webp" alt="Registro fotográfico 34" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Variacion2/Images/IMG_20251119_003747.webp" alt="Registro fotográfico 35" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Variacion2/Images/IMG_20251119_003803.webp" alt="Registro fotográfico 36" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Variacion2/Images/IMG_20251119_125252.webp" alt="Registro fotográfico 37" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Variacion2/Images/IMG_20251119_125343.webp" alt="Registro fotográfico 38" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Variacion2/Images/IMG_20251119_125353.webp" alt="Registro fotográfico 39" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Variacion2/Images/IMG_20251119_125401.webp" alt="Registro fotográfico 40" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Variacion2/Images/IMG_20251119_130250.webp" alt="Registro fotográfico 41" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Variacion2/Images/IMG_20251119_130309.webp" alt="Registro fotográfico 42" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Variacion2/Images/IMG_20251119_130324.webp" alt="Registro fotográfico 43" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Variacion2/Images/IMG_20251119_130334.webp" alt="Registro fotográfico 44" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Variacion2/Images/IMG_20251119_130336.webp" alt="Registro fotográfico 45" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Variacion2/Images/IMG_20251119_130340.webp" alt="Registro fotográfico 46" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Variacion2/Images/IMG_20251119_134550.webp" alt="Registro fotográfico 47" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Variacion2/Images/IMG_20251119_135936.webp" alt="Registro fotográfico 48" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Variacion2/Images/IMG_20251119_140216.webp" alt="Registro fotográfico 49" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Variacion2/Images/IMG_20251119_140454.webp" alt="Registro fotográfico 50" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Variacion2/Images/IMG_20251119_140549.webp" alt="Registro fotográfico 51" draggable="false" decoding="async">
+                                </figure>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="text-section">
+                        <h3 class="section-heading">Sobre esta variación</h3>
+                        <p>Aquí puedes incluir el marco conceptual, histórico o semiótico de esta variación. Este espacio está diseñado para detallar el análisis de las grafías urbanas, las técnicas de composición y el contexto territorial que informan las imágenes y videos expuestos arriba.</p>
+                    </div>
+
+                    <div class="media-section">
+                        <h3 class="section-heading">Registros audiovisuales</h3>
+                        <div class="video-showcase" data-video-showcase="variacion-2"></div>
+                    </div>
+
+                    <div class="memorial-box">
+                        <div class="memorial-cover">
+                            <img src="images/Variacion2/variacion2.png" alt="Portada del libro de memorias" loading="lazy">
+                        </div>
+                        <div class="memorial-info">
+                            <h3 class="section-heading">Libro de memorias</h3>
+                            <p>Documento recopilatorio del archivo histórico y etnográfico de la intervención. Incluye transcripciones, mapeo geográfico y notas de campo.</p>
+                            <a href="Documents/Variacion2/20251118_MemoriasExperimento.pdf" download class="download-btn">Descargar PDF <span aria-hidden="true">↓</span></a>
+                        </div>
+                    </div>
+
+                    <a class="section-next" href="#variacion-3">Siguiente: Variación III <span aria-hidden="true">↓</span></a>
+                </div>
+            </div>
+        </section>
+
+        <section class="collection-section" id="variacion-3" aria-labelledby="variacion-3-title">
+            <div class="scroll-stage">
+                <div class="section-inner">
+                    <div class="section-intro">
+                        <p class="eyebrow">Variaciones · 03</p>
+                        <h2 class="section-heading" id="variacion-3-title">Variación III</h2>
+                    </div>
+
+                    <figure class="variation-poster">
+                        <img src="images/Variacion3/Variacion3_portada.jpeg" alt="Póster Variación III" loading="lazy">
+                    </figure>
+
+                    <div class="media-section">
+                        <div class="slider-header">
+                            <h3 class="section-heading">Archivo visual</h3>
+                            <div class="slider-controls" aria-label="Controles de galería">
+                                <button class="slider-arrow" type="button" data-dir="-1" aria-label="Desplazar a la izquierda">←</button>
+                                <button class="slider-arrow" type="button" data-dir="1" aria-label="Desplazar a la derecha">→</button>
+                            </div>
+                        </div>
+
+                        <div class="full-bleed-slider" data-image-slider>
+                            <div class="image-slider-track" tabindex="0" role="region" aria-label="Galería fotográfica deslizable">
+                                <figure class="slider-card">
+                                    <img src="images/Variacion3/Images/IMG_4037.webp" alt="Registro fotográfico 1" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Variacion3/Images/IMG_4041.webp" alt="Registro fotográfico 2" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Variacion3/Images/IMG_4048.webp" alt="Registro fotográfico 3" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Variacion3/Images/IMG_4053.webp" alt="Registro fotográfico 4" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Variacion3/Images/IMG_4056.webp" alt="Registro fotográfico 5" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Variacion3/Images/IMG_4064.webp" alt="Registro fotográfico 6" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Variacion3/Images/IMG_4068.webp" alt="Registro fotográfico 7" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Variacion3/Images/IMG_4073.webp" alt="Registro fotográfico 8" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Variacion3/Images/IMG_4083.webp" alt="Registro fotográfico 9" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Variacion3/Images/IMG_4088.webp" alt="Registro fotográfico 10" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Variacion3/Images/IMG_4099.webp" alt="Registro fotográfico 11" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Variacion3/Images/IMG_4115.webp" alt="Registro fotográfico 12" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Variacion3/Images/IMG_4128.webp" alt="Registro fotográfico 13" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Variacion3/Images/IMG_4129.webp" alt="Registro fotográfico 14" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Variacion3/Images/IMG_4130.webp" alt="Registro fotográfico 15" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Variacion3/Images/IMG_4131.webp" alt="Registro fotográfico 16" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Variacion3/Images/IMG_4132.webp" alt="Registro fotográfico 17" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Variacion3/Images/IMG_4155.webp" alt="Registro fotográfico 18" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Variacion3/Images/IMG_4160.webp" alt="Registro fotográfico 19" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Variacion3/Images/IMG_4161.webp" alt="Registro fotográfico 20" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Variacion3/Images/IMG_4163.webp" alt="Registro fotográfico 21" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Variacion3/Images/IMG_4164.webp" alt="Registro fotográfico 22" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Variacion3/Images/IMG_4171.webp" alt="Registro fotográfico 23" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Variacion3/Images/IMG_4185.webp" alt="Registro fotográfico 24" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Variacion3/Images/IMG_4191.webp" alt="Registro fotográfico 25" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Variacion3/Images/IMG_4195.webp" alt="Registro fotográfico 26" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Variacion3/Images/IMG_4229.webp" alt="Registro fotográfico 27" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Variacion3/Images/IMG_4230.webp" alt="Registro fotográfico 28" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Variacion3/Images/IMG_4231.webp" alt="Registro fotográfico 29" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Variacion3/Images/IMG_4232.webp" alt="Registro fotográfico 30" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Variacion3/Images/IMG_4236.webp" alt="Registro fotográfico 31" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Variacion3/Images/IMG_4246.webp" alt="Registro fotográfico 32" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Variacion3/Images/IMG_4248.webp" alt="Registro fotográfico 33" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Variacion3/Images/IMG_4252.webp" alt="Registro fotográfico 34" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Variacion3/Images/IMG_4254.webp" alt="Registro fotográfico 35" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Variacion3/Images/IMG_4256.webp" alt="Registro fotográfico 36" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Variacion3/Images/IMG_4259.webp" alt="Registro fotográfico 37" draggable="false" decoding="async">
+                                </figure>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="text-section">
+                        <h3 class="section-heading">Sobre esta variación</h3>
+                        <p>Aquí puedes incluir el marco conceptual, histórico o semiótico de esta variación. Este espacio está diseñado para detallar el análisis de las grafías urbanas, las técnicas de composición y el contexto territorial que informan las imágenes y videos expuestos arriba.</p>
+                    </div>
+
+                    <div class="media-section">
+                        <h3 class="section-heading">Registros audiovisuales</h3>
+                        <div class="video-showcase" data-video-showcase="variacion-3"></div>
+                    </div>
+
+                    <div class="memorial-box">
+                        <div class="memorial-cover">
+                            <img src="images/Variacion3/Variacion3.png" alt="Portada del libro de memorias" loading="lazy">
+                        </div>
+                        <div class="memorial-info">
+                            <h3 class="section-heading">Libro de memorias</h3>
+                            <p>Documento recopilatorio del archivo histórico y etnográfico de la intervención. Incluye transcripciones, mapeo geográfico y notas de campo.</p>
+                            <a href="Documents/Variacion3/20251125_MemoriasExperimento.pdf" download class="download-btn">Descargar PDF <span aria-hidden="true">↓</span></a>
+                        </div>
+                    </div>
+
+                    <a class="section-next" href="#itinerancia-1">Siguiente: Itinerancia I <span aria-hidden="true">↓</span></a>
+                </div>
+            </div>
+        </section>
+
+        <section class="collection-section itinerary-section" id="itinerancia-1" aria-labelledby="itinerancia-1-title">
+            <div class="scroll-stage">
+                <div class="section-inner">
+                    <div class="section-intro">
+                        <p class="eyebrow">Itinerancias · 01</p>
+                        <h2 class="section-heading" id="itinerancia-1-title">Itinerancia I</h2>
+                    </div>
+
+                    <div class="poster-wrap">
+                        <img src="images/Itinerancia1/Flyer.jpeg" alt="Póster Itinerancia I" loading="lazy">
+                    </div>
+
+                    <div class="text-section">
+                        <h3 class="section-heading">Sobre Itinerancia I</h3>
+                        <p>Aquí puedes documentar los detalles del recorrido, el espacio geográfico o la narrativa urbana explorada en esta itinerancia. El texto utiliza las clases existentes para mantener el mismo tamaño, interlineado y color que las otras páginas.</p>
+                    </div>
+
+                    <div class="media-section">
+                        <h3 class="section-heading">Registros audiovisuales</h3>
+                        <div class="video-showcase" data-video-showcase="itinerancia-1"></div>
+                    </div>
+
+                    <div class="media-section">
+                        <div class="slider-header">
+                            <h3 class="section-heading">Archivo visual</h3>
+                            <div class="slider-controls" aria-label="Controles de galería">
+                                <button class="slider-arrow" type="button" data-dir="-1" aria-label="Desplazar a la izquierda">←</button>
+                                <button class="slider-arrow" type="button" data-dir="1" aria-label="Desplazar a la derecha">→</button>
+                            </div>
+                        </div>
+
+                        <div class="full-bleed-slider" data-image-slider>
+                            <div class="image-slider-track" tabindex="0" role="region" aria-label="Galería fotográfica deslizable">
+                                <figure class="slider-card">
+                                    <img src="images/Itinerancia1/Images/IMG_7347.webp" alt="Registro fotográfico 1" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Itinerancia1/Images/IMG_7367.webp" alt="Registro fotográfico 2" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Itinerancia1/Images/IMG_7377.webp" alt="Registro fotográfico 3" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Itinerancia1/Images/IMG_7382.webp" alt="Registro fotográfico 4" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Itinerancia1/Images/IMG_7384.webp" alt="Registro fotográfico 5" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Itinerancia1/Images/IMG_7385.webp" alt="Registro fotográfico 6" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Itinerancia1/Images/IMG_7466.webp" alt="Registro fotográfico 7" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Itinerancia1/Images/IMG_7475.webp" alt="Registro fotográfico 8" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Itinerancia1/Images/IMG_7476.webp" alt="Registro fotográfico 9" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Itinerancia1/Images/IMG_7483.webp" alt="Registro fotográfico 10" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Itinerancia1/Images/IMG_7490.webp" alt="Registro fotográfico 11" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Itinerancia1/Images/IMG_7494.webp" alt="Registro fotográfico 12" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Itinerancia1/Images/IMG_7496.webp" alt="Registro fotográfico 13" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Itinerancia1/Images/IMG_7503.webp" alt="Registro fotográfico 14" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Itinerancia1/Images/WhatsApp Image 2025-12-04 at 1.00.09 PM.webp" alt="Registro fotográfico 15" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Itinerancia1/Images/WhatsApp Image 2025-12-04 at 1.01.17 PM.webp" alt="Registro fotográfico 16" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Itinerancia1/Images/WhatsApp Image 2025-12-04 at 1.05.23 PM.webp" alt="Registro fotográfico 17" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Itinerancia1/Images/WhatsApp Image 2025-12-04 at 12.56.51 PM.webp" alt="Registro fotográfico 18" draggable="false" decoding="async">
+                                </figure>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a class="section-next" href="#itinerancia-2">Siguiente: Itinerancia II <span aria-hidden="true">↓</span></a>
+                </div>
+            </div>
+        </section>
+
+        <section class="collection-section itinerary-section" id="itinerancia-2" aria-labelledby="itinerancia-2-title">
+            <div class="scroll-stage">
+                <div class="section-inner">
+                    <div class="section-intro">
+                        <p class="eyebrow">Itinerancias · 02</p>
+                        <h2 class="section-heading" id="itinerancia-2-title">Itinerancia II</h2>
+                    </div>
+
+                    <div class="poster-wrap">
+                        <img src="images/Itinerancia2/2.VolanteMediacionExpoOtrasGrafiasVicUdeA.jpeg" alt="Póster Itinerancia II — 1" loading="lazy">
+                        <img src="images/Itinerancia2/4.VolanteGralExpoElFermentoVicUdeA.jpeg" alt="Póster Itinerancia II — 2" loading="lazy">
+                    </div>
+
+                    <div class="text-section">
+                        <h3 class="section-heading">Sobre Itinerancia II</h3>
+                        <p>Aquí puedes documentar los detalles del recorrido, el espacio geográfico o la narrativa urbana explorada en esta itinerancia. El texto utiliza las clases existentes para mantener el mismo tamaño, interlineado y color que las otras páginas.</p>
+                    </div>
+
+                    <div class="media-section">
+                        <h3 class="section-heading">Registros audiovisuales</h3>
+                        <div class="video-showcase" data-video-showcase="itinerancia-2"></div>
+                    </div>
+
+                    <div class="media-section">
+                        <div class="slider-header">
+                            <h3 class="section-heading">Archivo fotográfico</h3>
+                            <div class="slider-controls" aria-label="Controles de galería">
+                                <button class="slider-arrow" type="button" data-dir="-1" aria-label="Desplazar a la izquierda">←</button>
+                                <button class="slider-arrow" type="button" data-dir="1" aria-label="Desplazar a la derecha">→</button>
+                            </div>
+                        </div>
+
+                        <div class="full-bleed-slider" data-image-slider>
+                            <div class="image-slider-track" tabindex="0" role="region" aria-label="Galería fotográfica deslizable">
+                                <figure class="slider-card">
+                                    <img src="images/Itinerancia2/Images/526.webp" alt="Registro fotográfico 1" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Itinerancia2/Images/534.webp" alt="Registro fotográfico 2" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Itinerancia2/Images/535.webp" alt="Registro fotográfico 3" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Itinerancia2/Images/538.webp" alt="Registro fotográfico 4" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Itinerancia2/Images/552.webp" alt="Registro fotográfico 5" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Itinerancia2/Images/558.webp" alt="Registro fotográfico 6" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Itinerancia2/Images/565.webp" alt="Registro fotográfico 7" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Itinerancia2/Images/576.webp" alt="Registro fotográfico 8" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Itinerancia2/Images/580.webp" alt="Registro fotográfico 9" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Itinerancia2/Images/581.webp" alt="Registro fotográfico 10" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Itinerancia2/Images/584.webp" alt="Registro fotográfico 11" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Itinerancia2/Images/585.webp" alt="Registro fotográfico 12" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Itinerancia2/Images/WhatsApp Image 2026-03-07 at 4.12.34 PM.webp" alt="Registro fotográfico 13" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Itinerancia2/Images/WhatsApp Image 2026-03-17 at 4.50.52 PM.webp" alt="Registro fotográfico 14" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Itinerancia2/Images/WhatsApp Image 2026-03-18 at 9.01.41 AM new.webp" alt="Registro fotográfico 15" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Itinerancia2/Images/WhatsApp Image 2026-04-01 at 8.19.54 PM.webp" alt="Registro fotográfico 16" draggable="false" decoding="async">
+                                </figure>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a class="section-next" href="#itinerancia-3">Siguiente: Itinerancia III <span aria-hidden="true">↓</span></a>
+                </div>
+            </div>
+        </section>
+
+        <section class="collection-section itinerary-section" id="itinerancia-3" aria-labelledby="itinerancia-3-title">
+            <div class="scroll-stage">
+                <div class="section-inner">
+                    <div class="section-intro">
+                        <p class="eyebrow">Itinerancias · 03</p>
+                        <h2 class="section-heading" id="itinerancia-3-title">Itinerancia III</h2>
+                    </div>
+
+                    <div class="poster-wrap">
+                        <img src="images/Itinerancia3/8.jpg" alt="Póster Itinerancia III" loading="lazy">
+                    </div>
+
+                    <div class="text-section">
+                        <h3 class="section-heading">Sobre Itinerancia III</h3>
+                        <p>Aquí puedes documentar los detalles del recorrido, el espacio geográfico o la narrativa urbana explorada en esta itinerancia. El texto utiliza las clases existentes para mantener el mismo tamaño, interlineado y color que las otras páginas.</p>
+                    </div>
+
+                    <div class="media-section">
+                        <h3 class="section-heading">Registros audiovisuales</h3>
+                        <div class="video-showcase" data-video-showcase="itinerancia-3"></div>
+                    </div>
+
+                    <div class="media-section">
+                        <div class="slider-header">
+                            <h3 class="section-heading">Archivo fotográfico</h3>
+                            <div class="slider-controls" aria-label="Controles de galería">
+                                <button class="slider-arrow" type="button" data-dir="-1" aria-label="Desplazar a la izquierda">←</button>
+                                <button class="slider-arrow" type="button" data-dir="1" aria-label="Desplazar a la derecha">→</button>
+                            </div>
+                        </div>
+
+                        <div class="full-bleed-slider" data-image-slider>
+                            <div class="image-slider-track" tabindex="0" role="region" aria-label="Galería fotográfica deslizable">
+                                <figure class="slider-card">
+                                    <img src="images/Itinerancia3/Images/Exposición 1 AA.webp" alt="Registro fotográfico 1" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Itinerancia3/Images/Exposición 1.webp" alt="Registro fotográfico 2" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Itinerancia3/Images/IMG_2369.webp" alt="Registro fotográfico 3" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Itinerancia3/Images/MVIMG_20260423_074532.webp" alt="Registro fotográfico 4" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Itinerancia3/Images/MVIMG_20260423_081417.webp" alt="Registro fotográfico 5" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Itinerancia3/Images/MVIMG_20260423_081705.webp" alt="Registro fotográfico 6" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Itinerancia3/Images/MVIMG_20260423_165402.webp" alt="Registro fotográfico 7" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Itinerancia3/Images/MVIMG_20260423_165451.webp" alt="Registro fotográfico 8" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Itinerancia3/Images/WhatsApp Image 2026-04-23 at 2.08.09 PM.webp" alt="Registro fotográfico 9" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Itinerancia3/Images/WhatsApp Image 2026-04-23 at 2.11.05 PM (1).webp" alt="Registro fotográfico 10" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Itinerancia3/Images/WhatsApp Image 2026-04-23 at 7.51.14 AM.webp" alt="Registro fotográfico 11" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Itinerancia3/Images/WhatsApp Image 2026-04-23 at 7.54.05 AM (1).webp" alt="Registro fotográfico 12" draggable="false" decoding="async">
+                                </figure>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a class="section-next" href="#itinerancia-4">Siguiente: Itinerancia IV <span aria-hidden="true">↓</span></a>
+                </div>
+            </div>
+        </section>
+
+        <section class="collection-section itinerary-section" id="itinerancia-4" aria-labelledby="itinerancia-4-title">
+            <div class="scroll-stage">
+                <div class="section-inner">
+                    <div class="section-intro">
+                        <p class="eyebrow">Itinerancias · 04</p>
+                        <h2 class="section-heading" id="itinerancia-4-title">Itinerancia IV</h2>
+                    </div>
+
+                    <div class="poster-wrap">
+                        <img src="images/Itinerancia4/20260507_Pieza.jpeg" alt="Póster Itinerancia IV" loading="lazy">
+                    </div>
+
+                    <div class="text-section">
+                        <h3 class="section-heading">Sobre Itinerancia IV</h3>
+                        <p>Aquí puedes documentar los detalles del recorrido, el espacio geográfico o la narrativa urbana explorada en esta itinerancia. El texto utiliza las clases existentes para mantener el mismo tamaño, interlineado y color que las otras páginas.</p>
+                    </div>
+
+                    <div class="media-section">
+                        <div class="slider-header">
+                            <h3 class="section-heading">Archivo fotográfico</h3>
+                            <div class="slider-controls" aria-label="Controles de galería">
+                                <button class="slider-arrow" type="button" data-dir="-1" aria-label="Desplazar a la izquierda">←</button>
+                                <button class="slider-arrow" type="button" data-dir="1" aria-label="Desplazar a la derecha">→</button>
+                            </div>
+                        </div>
+
+                        <div class="full-bleed-slider" data-image-slider>
+                            <div class="image-slider-track" tabindex="0" role="region" aria-label="Galería fotográfica deslizable">
+                                <figure class="slider-card">
+                                    <img src="images/Itinerancia4/Images/MVIMG_20260502_141038.webp" alt="Registro fotográfico 1" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Itinerancia4/Images/MVIMG_20260502_141046.webp" alt="Registro fotográfico 2" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Itinerancia4/Images/MVIMG_20260507_202239.webp" alt="Registro fotográfico 3" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Itinerancia4/Images/MVIMG_20260507_202248.webp" alt="Registro fotográfico 4" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Itinerancia4/Images/MVIMG_20260507_202428.webp" alt="Registro fotográfico 5" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Itinerancia4/Images/MVIMG_20260507_202454.webp" alt="Registro fotográfico 6" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Itinerancia4/Images/MVIMG_20260507_202507.webp" alt="Registro fotográfico 7" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Itinerancia4/Images/MVIMG_20260507_202712.webp" alt="Registro fotográfico 8" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Itinerancia4/Images/MVIMG_20260507_202759.webp" alt="Registro fotográfico 9" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Itinerancia4/Images/MVIMG_20260507_202819.webp" alt="Registro fotográfico 10" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Itinerancia4/Images/MVIMG_20260507_202830.webp" alt="Registro fotográfico 11" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Itinerancia4/Images/MVIMG_20260507_205326.webp" alt="Registro fotográfico 12" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Itinerancia4/Images/MVIMG_20260507_205537.webp" alt="Registro fotográfico 13" draggable="false" decoding="async">
+                                </figure>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a class="section-next" href="#itinerancia-5">Siguiente: Itinerancia V <span aria-hidden="true">↓</span></a>
+                </div>
+            </div>
+        </section>
+
+        <section class="collection-section itinerary-section" id="itinerancia-5" aria-labelledby="itinerancia-5-title">
+            <div class="scroll-stage">
+                <div class="section-inner">
+                    <div class="section-intro">
+                        <p class="eyebrow">Itinerancias · 05</p>
+                        <h2 class="section-heading" id="itinerancia-5-title">Itinerancia V</h2>
+                    </div>
+
+                    <div class="poster-wrap">
+                        <img src="images/Itinerancia5/EnraizArte.jpeg" alt="Póster Itinerancia V — 1" loading="lazy">
+                        <img src="images/Itinerancia5/EnraizArte2.jpeg" alt="Póster Itinerancia V — 2" loading="lazy">
+                    </div>
+
+                    <div class="text-section">
+                        <h3 class="section-heading">Sobre Itinerancia V</h3>
+                        <p>Aquí puedes documentar los detalles del recorrido, el espacio geográfico o la narrativa urbana explorada en esta itinerancia. El texto utiliza las clases existentes para mantener el mismo tamaño, interlineado y color que las otras páginas.</p>
+                    </div>
+
+                    <div class="media-section">
+                        <h3 class="section-heading">Registros audiovisuales</h3>
+                        <div class="video-showcase" data-video-showcase="itinerancia-5"></div>
+                    </div>
+
+                    <div class="media-section">
+                        <div class="slider-header">
+                            <h3 class="section-heading">Archivo fotográfico</h3>
+                            <div class="slider-controls" aria-label="Controles de galería">
+                                <button class="slider-arrow" type="button" data-dir="-1" aria-label="Desplazar a la izquierda">←</button>
+                                <button class="slider-arrow" type="button" data-dir="1" aria-label="Desplazar a la derecha">→</button>
+                            </div>
+                        </div>
+
+                        <div class="full-bleed-slider" data-image-slider>
+                            <div class="image-slider-track" tabindex="0" role="region" aria-label="Galería fotográfica deslizable">
+                                <figure class="slider-card">
+                                    <img src="images/Itinerancia5/Images/_MG_6575.webp" alt="Registro fotográfico 1" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Itinerancia5/Images/_MG_6581.webp" alt="Registro fotográfico 2" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Itinerancia5/Images/_MG_6603.webp" alt="Registro fotográfico 3" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Itinerancia5/Images/_MG_6621.webp" alt="Registro fotográfico 4" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Itinerancia5/Images/_MG_6638.webp" alt="Registro fotográfico 5" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Itinerancia5/Images/_MG_6649.webp" alt="Registro fotográfico 6" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Itinerancia5/Images/_MG_6670.webp" alt="Registro fotográfico 7" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Itinerancia5/Images/_MG_6734.webp" alt="Registro fotográfico 8" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Itinerancia5/Images/_MG_6745.webp" alt="Registro fotográfico 9" draggable="false" decoding="async">
+                                </figure>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a class="section-next" href="#itinerancia-6">Siguiente: Itinerancia VI <span aria-hidden="true">↓</span></a>
+                </div>
+            </div>
+        </section>
+
+        <section class="collection-section itinerary-section" id="itinerancia-6" aria-labelledby="itinerancia-6-title">
+            <div class="scroll-stage">
+                <div class="section-inner">
+                    <div class="section-intro">
+                        <p class="eyebrow">Itinerancias · 06</p>
+                        <h2 class="section-heading" id="itinerancia-6-title">Itinerancia VI</h2>
+                    </div>
+
+                    <div class="poster-wrap">
+                        <img src="images/Itinerancia6/IMG-20260915-WA0257.jpeg" alt="Póster Itinerancia VI — 1" loading="lazy">
+                        <img src="images/Itinerancia6/IMG-20260929-WA0213.jpeg" alt="Póster Itinerancia VI — 2" loading="lazy">
+                    </div>
+
+                    <div class="text-section">
+                        <h3 class="section-heading">Sobre Itinerancia VI</h3>
+                        <p>Aquí puedes documentar los detalles del recorrido, el espacio geográfico o la narrativa urbana explorada en esta itinerancia. El texto utiliza las clases existentes para mantener el mismo tamaño, interlineado y color que las otras páginas.</p>
+                    </div>
+
+                    <div class="media-section">
+                        <h3 class="section-heading">Registros audiovisuales</h3>
+                        <div class="video-showcase" data-video-showcase="itinerancia-6"></div>
+                    </div>
+
+                    <div class="media-section">
+                        <div class="slider-header">
+                            <h3 class="section-heading">Archivo fotográfico</h3>
+                            <div class="slider-controls" aria-label="Controles de galería">
+                                <button class="slider-arrow" type="button" data-dir="-1" aria-label="Desplazar a la izquierda">←</button>
+                                <button class="slider-arrow" type="button" data-dir="1" aria-label="Desplazar a la derecha">→</button>
+                            </div>
+                        </div>
+
+                        <div class="full-bleed-slider" data-image-slider>
+                            <div class="image-slider-track" tabindex="0" role="region" aria-label="Galería fotográfica deslizable">
+                                <figure class="slider-card">
+                                    <img src="images/Itinerancia6/Images/MVIMG_20260909_221857_1.webp" alt="Registro fotográfico 1" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Itinerancia6/Images/MVIMG_20260909_221930.webp" alt="Registro fotográfico 2" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Itinerancia6/Images/MVIMG_20260909_222607.webp" alt="Registro fotográfico 3" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Itinerancia6/Images/MVIMG_20260916_203245.webp" alt="Registro fotográfico 4" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Itinerancia6/Images/MVIMG_20260916_203334.webp" alt="Registro fotográfico 5" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Itinerancia6/Images/MVIMG_20260923_192156.webp" alt="Registro fotográfico 6" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Itinerancia6/Images/MVIMG_20260923_192210.webp" alt="Registro fotográfico 7" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Itinerancia6/Images/MVIMG_20260923_192556.webp" alt="Registro fotográfico 8" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Itinerancia6/Images/MVIMG_20260923_200716.webp" alt="Registro fotográfico 9" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Itinerancia6/Images/MVIMG_20260923_201004.webp" alt="Registro fotográfico 10" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Itinerancia6/Images/MVIMG_20260923_201449.webp" alt="Registro fotográfico 11" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Itinerancia6/Images/MVIMG_20260923_202015.webp" alt="Registro fotográfico 12" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Itinerancia6/Images/MVIMG_20260930_195359.webp" alt="Registro fotográfico 13" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Itinerancia6/Images/PXL_20260917_002050596.webp" alt="Registro fotográfico 14" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Itinerancia6/Images/PXL_20260917_004659168.webp" alt="Registro fotográfico 15" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Itinerancia6/Images/PXL_20260917_010114329.MP.webp" alt="Registro fotográfico 16" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Itinerancia6/Images/PXL_20260917_011258734.webp" alt="Registro fotográfico 17" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Itinerancia6/Images/PXL_20260917_011420605.webp" alt="Registro fotográfico 18" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Itinerancia6/Images/PXL_20260917_011546937.webp" alt="Registro fotográfico 19" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Itinerancia6/Images/PXL_20260917_012348164.MP.webp" alt="Registro fotográfico 20" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Itinerancia6/Images/PXL_20260917_012642161.webp" alt="Registro fotográfico 21" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Itinerancia6/Images/PXL_20260917_012647987.MP.webp" alt="Registro fotográfico 22" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Itinerancia6/Images/PXL_20260917_012802994.MP.webp" alt="Registro fotográfico 23" draggable="false" decoding="async">
+                                </figure>
+                                <figure class="slider-card">
+                                    <img src="images/Itinerancia6/Images/PXL_20260917_021825211.webp" alt="Registro fotográfico 24" draggable="false" decoding="async">
+                                </figure>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a class="section-next" href="#creditos-contacto">Siguiente: Créditos y contacto <span aria-hidden="true">↓</span></a>
+                </div>
+            </div>
+        </section>
+
+        <section class="collection-section credits-section" id="creditos-contacto" aria-labelledby="creditos-title">
+            <div class="scroll-stage">
+                <div class="section-inner">
+                    <div class="section-intro">
+                        <p class="eyebrow">Cierre del archivo</p>
+                        <h2 class="section-heading" id="creditos-title">Créditos y contacto</h2>
+                        <p>El fermento de la imagen es una investigación-creación sobre experimentación visual residual, grafías urbanas y memoria material en Medellín, Colombia.</p>
+                    </div>
+
+                    <div class="credits-grid">
+                        <article class="credits-card">
+                            <p class="eyebrow">Autoría y creación</p>
+                            <h3 class="credits-card-title">Investigación-creación</h3>
+                            <ul class="credits-list">
+                                <li><strong>Concepción, obra y archivo:</strong> Víctor Hugo Jiménez Durango</li>
+                                <li><strong>Formación doctoral:</strong> Doctorado en Comunicaciones y Narrativas, Facultad de Comunicaciones y Filología, Universidad de Antioquia</li>
+                                <li><strong>Proyecto marco:</strong> <em>Bloques de poder. El graffiti como narrativa y documento</em></li>
+                            </ul>
+                        </article>
+
+                        <article class="credits-card">
+                            <p class="eyebrow">Diseño Gráfico</p>
+                            <h3 class="credits-card-title">Ilustraciones y Diseño Gráfico</h3>
+                            <ul class="credits-list">
+                                <li><strong>Ilustraciones y Diseño Gráfico:</strong> Alexis Quintero Bolívar</li>
+                            </ul>
+                        </article>
+
+                        <article class="credits-card">
+                            <p class="eyebrow">Desarrollo digital</p>
+                            <h3 class="credits-card-title">Créditos técnicos</h3>
+                            <ul class="credits-list">
+                                <li><strong>Diseño web, curaduría y código:</strong> Cristian Esteban Jiménez Durango</li>
+                                <li><strong>Arquitectura interactiva:</strong> Vite, Three.js, GSAP ScrollTrigger y Plyr</li>
+                            </ul>
+                        </article>
+                    </div>
+
+                    <div class="contact-panel">
+                        <div class="contact-panel-copy">
+                            <p class="eyebrow">Correspondencia e intercambio</p>
+                            <h3 class="section-heading">Contacto directo</h3>
+                            <p>Para consultas académicas, solicitudes de exhibición, mediación o intercambio sobre el archivo y las memorias experimentales:</p>
+                        </div>
+
+                        <div class="contact-actions">
+                            <a class="download-btn" href="mailto:victorh.jimenez@udea.edu.co">victorh.jimenez@udea.edu.co</a>
+                            <a class="contact-secondary-btn" href="mailto:3barbas@gmail.com">3barbas@gmail.com</a>
+                        </div>
+                    </div>
+
+                    <a class="section-next" href="#inicio">Volver al inicio <span aria-hidden="true">↑</span></a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="player-modal" id="playerModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="player-box">
+            <div class="player-bar">
+                <h3 id="modalTitle">Registro audiovisual</h3>
+                <button type="button" class="close-player" id="closePlayer" aria-label="Cerrar reproductor">&times;</button>
+            </div>
+            <video id="plyrVideo" playsinline controls></video>
+        </div>
+    </div>
+
+    <script src="https://cdn.plyr.io/3.7.8/plyr.polyfilled.js"></script>
+
+</body>
+</html>
