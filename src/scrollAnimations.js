@@ -3,68 +3,116 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
 
-export function initScrollAnimations() {
-    const stages = gsap.utils.toArray('main section .scroll-stage');
+let refreshTimer = null;
+let isRefreshing = false;
 
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        gsap.set(stages, { rotate: 0, opacity: 1 });
-        return;
+export function refreshScrollTrigger() {
+    if (isRefreshing) return;
+
+    if (refreshTimer) {
+        window.clearTimeout(refreshTimer);
     }
 
-    const sections = gsap.utils.toArray('main section');
-    const entryAngle = window.innerWidth <= 768 ? 4 : 10;
+    refreshTimer = window.setTimeout(() => {
+        isRefreshing = true;
+        ScrollTrigger.refresh();
+        requestAnimationFrame(() => {
+            isRefreshing = false;
+        });
+    }, 80);
+}
+
+export function initScrollAnimations() {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reducedMotion) return;
+
+    ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
+
+    const sections = gsap.utils.toArray('main > section');
 
     sections.forEach((section, index) => {
+        // Strict ascending stacking order so each incoming section covers the previous one
+        section.style.zIndex = String(index + 1);
+
+        // Leave the final section (#creditos-contacto) unpinned at the end of the page
+        if (index === sections.length - 1) return;
+
         const stage = section.querySelector('.scroll-stage');
         if (!stage) return;
 
-        gsap.set(section, { zIndex: index + 1 });
-
-        if (index > 0) {
-            gsap.fromTo(
-                stage,
-                { rotate: entryAngle },
-                {
-                    rotate: 0,
-                    ease: 'none',
-                    scrollTrigger: {
-                        trigger: section,
-                        start: 'top bottom',
-                        end: 'top 25%',
-                        scrub: true
-                    }
-                }
-            );
-        } else {
-            gsap.set(stage, { rotate: 0 });
-        }
-
-        if (index !== sections.length - 1) {
-            const nextSection = sections[index + 1];
-
-            ScrollTrigger.create({
-                trigger: section,
-                start: 'bottom bottom',
-                end: 'bottom top',
-                pin: true,
-                pinSpacing: false,
-                invalidateOnRefresh: true
-            });
-
-            gsap.to(stage, {
+        gsap.fromTo(
+            stage,
+            {
+                scale: 1,
+                rotation: 0,
+                opacity: 1
+            },
+            {
+                scale: 0.94,
+                rotation: -1.5,
                 opacity: 0,
                 ease: 'none',
                 scrollTrigger: {
-                    trigger: nextSection,
-                    start: 'top bottom',
-                    end: 'top 25%',
-                    scrub: true
+                    trigger: section,
+                    start: 'bottom bottom',
+                    end: () => `+=${window.innerHeight}`,
+                    pin: true,
+                    pinSpacing: false,
+                    scrub: true,
+                    invalidateOnRefresh: true,
+                    onRefresh: (self) => {
+                        if (self.pinSpacer) {
+                            self.pinSpacer.style.zIndex = String(index + 1);
+                        }
+                    }
                 }
-            });
+            }
+        );
+    });
+
+    if ('ResizeObserver' in window) {
+        const resizeObserver = new ResizeObserver(() => {
+            refreshScrollTrigger();
+        });
+
+        sections.forEach((section) => {
+            const stage = section.querySelector('.scroll-stage');
+            if (stage) resizeObserver.observe(stage);
+        });
+    }
+
+    if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => {
+            refreshScrollTrigger();
+        });
+    }
+
+    document.querySelectorAll('main img').forEach((img) => {
+        if (!img.complete) {
+            img.addEventListener('load', refreshScrollTrigger, { once: true });
+            img.addEventListener('error', refreshScrollTrigger, { once: true });
         }
     });
-}
 
-export function refreshScrollTrigger() {
-    ScrollTrigger.refresh();
+    window.addEventListener('load', refreshScrollTrigger, { once: true });
+
+    document.addEventListener('click', (event) => {
+        const link = event.target.closest('a[href^="#"]');
+        if (!link) return;
+
+        const targetId = link.getAttribute('href').slice(1);
+        if (!targetId) return;
+
+        const targetEl = document.getElementById(targetId);
+        if (!targetEl) return;
+
+        event.preventDefault();
+        const anchor = targetEl.parentElement?.classList.contains('pin-spacer')
+            ? targetEl.parentElement
+            : targetEl;
+
+        anchor.scrollIntoView({ behavior: 'smooth' });
+    });
+
+    refreshScrollTrigger();
 }

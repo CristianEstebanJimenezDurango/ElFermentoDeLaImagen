@@ -382,6 +382,10 @@ main section {
     background-color: rgba(245, 246, 236, 0.62);
 }
 
+.collection-section.credits-section .scroll-stage {
+    background-color: rgba(237, 238, 225, 0.88);
+}
+
 .section-inner {
     width: 100%;
     max-width: 100%;
@@ -464,10 +468,12 @@ main section {
     margin: 0 auto clamp(48px, 4.5vw, 72px);
 }
 
+
 .poster-wrap img {
     flex: 0 1 clamp(300px, 34vw, 520px);
     width: 100%;
     max-width: clamp(300px, 34vw, 520px);
+    aspect-ratio: 3 / 4;
     max-height: 88vh;
     object-fit: contain;
     margin: 0;
