@@ -36,9 +36,16 @@ export function initImageSliders() {
         const prevBtn = section?.querySelector('.slider-arrow[data-dir="-1"]');
         const nextBtn = section?.querySelector('.slider-arrow[data-dir="1"]');
 
-        let activeIndex = 0;
+        const initialIndex = Math.floor(cards.length / 2);
+        let activeIndex = initialIndex;
         let axisRafId = null;
         let hoverRafId = null;
+        let swipeTimerId = null;
+        let isProgrammaticScroll = false;
+        let programmaticTimerId = null;
+        let hoverLockUntil = 0;
+        let lastPointerX = null;
+        let lastPointerY = null;
 
         function positionAxis() {
             const activeCard = cards[activeIndex];
@@ -69,11 +76,56 @@ export function initImageSliders() {
             axisRafId = requestAnimationFrame(step);
         }
 
-        function setActive(index, { scrollMobile = false } = {}) {
-            const clamped = (index + cards.length) % cards.length;
-            if (clamped === activeIndex && !scrollMobile) return;
+        function centerActiveSlide(index, prevIndex = index, instant = false) {
+            const styles = getComputedStyle(track);
+            const paddingLeft = parseFloat(styles.paddingLeft) || 0;
+            const gap = parseFloat(styles.gap) || 0;
 
+            const sampleInactive = cards.find((_, i) => i !== index && i !== prevIndex);
+            const slitWidth = sampleInactive ? sampleInactive.offsetWidth : 24;
+            const expandedCard = cards[prevIndex] || cards[index];
+            const expandedWidth = expandedCard ? expandedCard.offsetWidth : slitWidth;
+
+            const totalTrackWidth =
+                paddingLeft * 2 +
+                (cards.length - 1) * (slitWidth + gap) +
+                expandedWidth;
+
+            if (totalTrackWidth <= track.clientWidth) {
+                track.scrollLeft = 0;
+                return;
+            }
+
+            const finalCardCenter =
+                paddingLeft + index * (slitWidth + gap) + expandedWidth / 2;
+            const maxScroll = Math.max(0, totalTrackWidth - track.clientWidth);
+            const targetLeft = Math.min(
+                maxScroll,
+                Math.max(0, finalCardCenter - track.clientWidth / 2)
+            );
+
+            isProgrammaticScroll = true;
+            clearTimeout(programmaticTimerId);
+            programmaticTimerId = setTimeout(() => {
+                isProgrammaticScroll = false;
+            }, 520);
+
+            track.scrollTo({
+                left: targetLeft,
+                behavior: instant ? 'auto' : 'smooth'
+            });
+        }
+
+        function setActive(index, { syncScroll = true, instant = false, lockHoverMs = 0 } = {}) {
+            const clamped = (index + cards.length) % cards.length;
+            if (clamped === activeIndex && !syncScroll) return;
+
+            const prevIndex = activeIndex;
             activeIndex = clamped;
+
+            if (lockHoverMs > 0) {
+                hoverLockUntil = performance.now() + lockHoverMs;
+            }
 
             cards.forEach((card, i) => {
                 const isCurrent = i === activeIndex;
@@ -81,66 +133,114 @@ export function initImageSliders() {
                 card.setAttribute('aria-current', isCurrent ? 'true' : 'false');
             });
 
-            if (scrollMobile && window.innerWidth <= 768) {
-                cards[activeIndex].scrollIntoView({
-                    behavior: 'smooth',
-                    block: 'nearest',
-                    inline: 'center'
-                });
+            if (syncScroll) {
+                centerActiveSlide(activeIndex, prevIndex, instant);
             }
 
             trackTransition();
         }
 
+        track.addEventListener(
+            'pointermove',
+            (event) => {
+                if (event.pointerType === 'mouse') {
+                    lastPointerX = event.clientX;
+                    lastPointerY = event.clientY;
+                }
+            },
+            { passive: true }
+        );
+
         cards.forEach((card, index) => {
             card.setAttribute('tabindex', '0');
             card.setAttribute('role', 'button');
 
-            // Coalesce fast cursor sweeps across thin slices to 1 update per frame
             card.addEventListener('pointerenter', (event) => {
                 if (event.pointerType !== 'mouse' || activeIndex === index) return;
+                if (performance.now() < hoverLockUntil) return;
+
+                // Ignore synthetic pointerenter caused by card width reflow when the mouse hasn't moved
+                if (
+                    lastPointerX !== null &&
+                    Math.hypot(event.clientX - lastPointerX, event.clientY - lastPointerY) < 2
+                ) {
+                    return;
+                }
+
                 if (hoverRafId) cancelAnimationFrame(hoverRafId);
                 hoverRafId = requestAnimationFrame(() => {
-                    setActive(index);
+                    setActive(index, { syncScroll: true, lockHoverMs: 260 });
                     hoverRafId = null;
                 });
             });
 
             card.addEventListener('click', () => {
-                setActive(index, { scrollMobile: true });
+                setActive(index, { syncScroll: true, lockHoverMs: 450 });
             });
 
             card.addEventListener('keydown', (event) => {
                 if (event.key === 'Enter' || event.key === ' ') {
                     event.preventDefault();
-                    setActive(index, { scrollMobile: true });
+                    setActive(index, { syncScroll: true, lockHoverMs: 450 });
                 }
             });
         });
 
         prevBtn?.addEventListener('click', () => {
-            setActive(activeIndex - 1, { scrollMobile: true });
+            setActive(activeIndex - 1, { syncScroll: true, lockHoverMs: 450 });
         });
 
         nextBtn?.addEventListener('click', () => {
-            setActive(activeIndex + 1, { scrollMobile: true });
+            setActive(activeIndex + 1, { syncScroll: true, lockHoverMs: 450 });
         });
 
         track.addEventListener('keydown', (event) => {
             if (event.key === 'ArrowRight') {
                 event.preventDefault();
-                setActive(activeIndex + 1, { scrollMobile: true });
+                setActive(activeIndex + 1, { syncScroll: true, lockHoverMs: 450 });
             } else if (event.key === 'ArrowLeft') {
                 event.preventDefault();
-                setActive(activeIndex - 1, { scrollMobile: true });
+                setActive(activeIndex - 1, { syncScroll: true, lockHoverMs: 450 });
             }
         });
 
-        track.addEventListener('scroll', positionAxis, { passive: true });
-        window.addEventListener('resize', positionAxis);
+        track.addEventListener(
+            'scroll',
+            () => {
+                positionAxis();
+                if (window.innerWidth > 768 || isProgrammaticScroll) return;
 
-        cards[0].classList.add('is-active');
-        cards[0].setAttribute('aria-current', 'true');
-        requestAnimationFrame(positionAxis);
+                clearTimeout(swipeTimerId);
+                swipeTimerId = setTimeout(() => {
+                    const viewportCenter = track.scrollLeft + track.clientWidth / 2;
+                    let closestIdx = activeIndex;
+                    let minDistance = Infinity;
+
+                    cards.forEach((card, idx) => {
+                        const cardCenter = card.offsetLeft + card.offsetWidth / 2;
+                        const dist = Math.abs(cardCenter - viewportCenter);
+                        if (dist < minDistance) {
+                            minDistance = dist;
+                            closestIdx = idx;
+                        }
+                    });
+
+                    setActive(closestIdx, { syncScroll: true });
+                }, 140);
+            },
+            { passive: true }
+        );
+
+        window.addEventListener('resize', () => {
+            centerActiveSlide(activeIndex, activeIndex, true);
+            positionAxis();
+        });
+
+        cards[initialIndex].classList.add('is-active');
+        cards[initialIndex].setAttribute('aria-current', 'true');
+        requestAnimationFrame(() => {
+            centerActiveSlide(initialIndex, initialIndex, true);
+            positionAxis();
+        });
     });
 }

@@ -155,6 +155,39 @@ const VIDEO_COLLECTIONS = {
         }
     ],
 
+    'exposiciones': [
+        {
+            id: 'v3-01',
+            title: 'Registro audiovisual 01',
+            meta: '03:13 · Registro 01',
+            color: '#6b2441',
+            youtubeId: 'DO1z2IWAXCM',
+            previewVideo: '',
+            poster: '',
+            icon: ICONS.spark
+        },
+        {
+            id: 'v3-02',
+            title: 'Registro audiovisual 02',
+            meta: '08:28 · Registro 02',
+            color: '#971b45',
+            youtubeId: 'oKG0ZLsvdjU',
+            previewVideo: '',
+            poster: '',
+            icon: ICONS.archive
+        },
+        {
+            id: 'v3-03',
+            title: 'Registro audiovisual 03',
+            meta: '10:07 · Registro 03',
+            color: '#4a152b',
+            youtubeId: '9AQFurgogvw',
+            previewVideo: '',
+            poster: '',
+            icon: ICONS.film
+        }
+    ],
+
     'itinerancia-1': [
         {
             id: 'i1-01',
