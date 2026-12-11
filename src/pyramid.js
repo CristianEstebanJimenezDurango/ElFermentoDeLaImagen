@@ -70,7 +70,7 @@ function createPyramidGeometry(radius, height) {
         const normal = new THREE.Vector3().crossVectors(edge1, edge2).normalize();
 
         // Ancla la etiqueta dentro de la esquina inferior izquierda de cada triángulo
-        const labelAnchor = new THREE.Vector3().lerpVectors(v0, centroid, 0.28);
+        const labelAnchor = new THREE.Vector3().lerpVectors(v0, centroid, 0.36);
         labelAnchor.addScaledVector(normal, 0.06);
 
         return { labelAnchor, normal };
@@ -170,6 +170,7 @@ if (canvasHost) {
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.08;
+    renderer.setClearColor(0x000000, 0);
     canvasHost.appendChild(renderer.domElement);
 
     const labelRenderer = new CSS2DRenderer();

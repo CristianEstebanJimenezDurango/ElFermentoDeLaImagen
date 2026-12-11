@@ -414,7 +414,6 @@ main section {
 }
 
 
-
 /* --- COLLECTION SECTIONS & INNER CONTENT --- */
 .collection-section {
     scroll-margin-top: 24px;
@@ -1175,6 +1174,8 @@ body.intro-locked {
     position: fixed;
     inset: 0;
     z-index: 0;
+    background-color: var(--bg-base);
+    isolation: isolate;
     pointer-events: none;
     overflow: hidden;
 }
@@ -1335,51 +1336,53 @@ body.intro-locked {
     .menu-primary a {
         font-size: 24px;
     }
-
     .intro-section .scroll-stage {
         flex-direction: column;
-        justify-content: flex-start;
+        justify-content: space-between;
         align-items: center;
         min-height: 100svh;
-        padding-bottom: 20px;
+        padding: 68px 0 18px;
         background: radial-gradient(ellipse at 50% 72%, rgba(151, 27, 69, 0.16) 0%, rgba(237, 238, 225, 0.48) 66%);
     }
 
     .intro-copy {
+        order: 1;
         width: 100%;
         max-width: 540px;
         margin: 0 auto;
-        padding: 76px var(--gutter) 12px;
+        padding: 0 var(--gutter) 8px;
         text-align: center;
     }
 
     .intro-copy h1 {
-        margin-bottom: 10px;
-        font-size: clamp(42px, 11.5vw, 68px);
+        margin-bottom: 8px;
+        font-size: clamp(38px, 10.5vw, 60px);
     }
 
     .intro-copy h2 {
         margin-right: auto;
         margin-left: auto;
-        margin-bottom: 14px;
-        font-size: clamp(18px, 4.5vw, 22px);
+        margin-bottom: 10px;
+        font-size: clamp(17px, 4.3vw, 21px);
     }
 
     .intro-copy p:not(.eyebrow) {
         margin-right: auto;
         margin-left: auto;
-        margin-bottom: 14px;
-        font-size: clamp(15px, 3.8vw, 17px);
-        line-height: 1.5;
+        margin-bottom: 10px;
+        font-size: clamp(14px, 3.6vw, 16px);
+        line-height: 1.45;
     }
 
     #pyramid-canvas {
+        order: 2;
         display: block;
         position: relative;
         inset: auto;
         width: 100%;
-        height: clamp(290px, 46svh, 460px);
+        height: clamp(250px, 42svh, 380px);
         flex: 1 1 auto;
+        background: transparent;
     }
 
     .pyramid-face-label {
@@ -1387,13 +1390,15 @@ body.intro-locked {
     }
 
     .intro-hint {
+        order: 3;
         display: block;
         position: static;
-        margin-top: 6px;
+        margin-top: 4px;
         padding-inline: var(--gutter);
         text-align: center;
         font-size: 12px;
     }
+
 
     .section-inner {
         padding: 85px var(--gutter) 70px;
