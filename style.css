@@ -1336,13 +1336,23 @@ body.intro-locked {
     .menu-primary a {
         font-size: 24px;
     }
+    .intro-section {
+        width: 100%;
+        max-width: 100%;
+        margin: 0;
+        padding: 0;
+    }
+
     .intro-section .scroll-stage {
         flex-direction: column;
-        justify-content: space-between;
+        justify-content: flex-start;
         align-items: center;
+        width: 100%;
+        max-width: 100%;
         min-height: 100svh;
-        padding: 68px 0 18px;
-        background: radial-gradient(ellipse at 50% 72%, rgba(151, 27, 69, 0.16) 0%, rgba(237, 238, 225, 0.48) 66%);
+        margin: 0;
+        padding: 64px 0 24px;
+        background: transparent;
     }
 
     .intro-copy {
@@ -1350,7 +1360,7 @@ body.intro-locked {
         width: 100%;
         max-width: 540px;
         margin: 0 auto;
-        padding: 0 var(--gutter) 8px;
+        padding: 0 var(--gutter) 4px;
         text-align: center;
     }
 
@@ -1380,8 +1390,9 @@ body.intro-locked {
         position: relative;
         inset: auto;
         width: 100%;
-        height: clamp(250px, 42svh, 380px);
-        flex: 1 1 auto;
+        height: clamp(270px, 42svh, 380px);
+        flex: 0 0 auto;
+        margin-top: 4px;
         background: transparent;
     }
 
@@ -1393,11 +1404,12 @@ body.intro-locked {
         order: 3;
         display: block;
         position: static;
-        margin-top: 4px;
+        margin-top: 2px;
         padding-inline: var(--gutter);
         text-align: center;
         font-size: 12px;
     }
+
 
 
     .section-inner {
